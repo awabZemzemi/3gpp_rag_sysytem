@@ -1,0 +1,72 @@
+# 5G-RAG
+
+Phase 1 ingests official 3GPP Word specifications into structured sections and searchable text chunks.
+The current corpus is **3GPP TS 24.501 V18.14.0 (Release 18)**, the 5G NAS protocol specification.
+
+## Install and run
+
+From the repository root, use [uv](https://docs.astral.sh/uv/) with the pinned Python 3.12 version.
+
+```bash
+uv sync --locked
+uv run --locked main.py data/raw/24501-ie0.docx \
+  --expect-specification 'TS 24.501' --expect-version 18.14.0 --expect-release 18
+```
+
+Place the official `.docx` in `data/raw/`. The command reads the identifier, version, and release from
+the document cover. The optional `--expect-*` arguments check that the cover matches the intended
+edition before anything is exported. The CLI takes one file per invocation. To add another
+specification later, pass its DOCX and expected edition to the same command. Output names include
+the edition, so exports from separate specifications can coexist.
+
+The default output directory is `data/processed/`. Use `--output-dir` to change it. The two UTF-8
+JSON arrays for the NAS document are `ts-24.501-r18-v18.14.0-sections.json` and
+`ts-24.501-r18-v18.14.0-chunks.json`. The raw documents and generated exports are ignored by Git.
+
+## Extraction and chunking
+
+- The parser reads the main document part in the DOCX package. The supplied file uses
+  `Heading1`–`Heading8` and the custom `H2` and `H6` styles. Printed identifiers determine hierarchy
+  and preserve suffixes such as `4.5.2A` and annex labels such as `D.5.1`. The unnumbered Foreword
+  has a JSON `null` section number. Cover material, `TOC` entries, and separate header and footer
+  parts are skipped.
+- Each section retains ordered paragraphs and tables. The table records include captions, grid
+  column positions, spans, merges, row order, and paragraphs within cells. Parent headings without
+  body blocks remain in the section export.
+- Chunks are confined to one section. Prose splitting prefers paragraph boundaries and keeps whole
+  words. `--max-chars` defaults to 1800 Unicode characters, and `--overlap-chars` defaults to 200.
+  Overlap applies to consecutive prose chunks within the same block of prose and must be smaller
+  than the target size.
+- Tables that fit the target stay intact. Larger tables split between rows and repeat their caption.
+  Available header rows repeat when space permits. An oversized row or unbroken token can exceed the
+  target. In chunks, tables use pipe-delimited columns with escaped in-cell line breaks. The sections
+  JSON retains the structured cell text and layout metadata.
+- Each chunk includes the cover metadata, section number and title, section occurrence, and a
+  one-based chunk index. IDs are deterministic for the same source and settings. The occurrence
+  distinguishes separate headings that share a printed number.
+
+## Validation
+
+```bash
+uv run --locked pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+```
+
+The tests generate small Word XML fixtures for heading hierarchy, metadata validation, contents
+exclusion, native and nested tables, chunk boundaries, overlap, IDs, and CLI exports.
+
+The supplied TS 24.501 V18.14.0 source has SHA-256
+`69fea453ed28e30d987140639ce698ee6acd90832ae1f9b8095d51727ee366d3`. The exported headings,
+paragraphs, and 542 body tables with 10 nested tables were compared with the source Word XML.
+With the default settings, the corpus contains 1,373 sections and 3,987 chunks. Fourteen chunks
+exceed the 1,800-character target. The source uses the clause number `8.2.6.35` twice. Both
+occurrences are preserved and have distinct chunk IDs.
+
+## Parsing limits
+
+The parser supports 3GPP-style DOCX files with visible clause numbers and cover metadata. PDFs,
+legacy `.doc` files, and other Word templates require a parser extension. Embedded diagrams and
+objects are outside text extraction. Their body captions and surrounding paragraphs are retained.
+The exports represent Word text as plain text, so source typography such as superscripts and
+subscripts, and visual pagination, is omitted.
