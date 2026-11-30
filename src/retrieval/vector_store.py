@@ -1,6 +1,5 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
-from hashlib import sha256
 from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client import QdrantClient, models
@@ -8,7 +7,7 @@ from qdrant_client.http.exceptions import UnexpectedResponse
 
 from src.ingestion.schemas import Chunk
 
-from .embeddings import EMBEDDING_SIGNATURE, embed
+from .embeddings import EMBEDDING_SIGNATURE, embed, embedding_fingerprint, embedding_text
 
 POINT_NAMESPACE = uuid5(NAMESPACE_URL, "urn:5g-rag:chunk")
 
@@ -22,6 +21,13 @@ class IndexStats:
 
 def point_id(chunk_id: str) -> str:
     return str(uuid5(POINT_NAMESPACE, chunk_id))
+
+
+def point_payload(chunk: Chunk, fingerprint: str) -> dict:
+    return chunk.model_dump(mode="json") | {
+        "embedding_signature": EMBEDDING_SIGNATURE,
+        "embedding_fingerprint": fingerprint,
+    }
 
 
 def _point_filter(
@@ -88,12 +94,9 @@ class VectorStore:
             pending = []
             inputs = []
             for chunk, identifier in zip(batch, ids, strict=True):
-                text = f"{chunk.section_title}\n\n{chunk.text}"
-                fingerprint = sha256(text.encode("utf-8")).hexdigest()
-                payload = chunk.model_dump(mode="json") | {
-                    "embedding_signature": EMBEDDING_SIGNATURE,
-                    "embedding_fingerprint": fingerprint,
-                }
+                text = embedding_text(chunk.section_title, chunk.text)
+                fingerprint = embedding_fingerprint(text)
+                payload = point_payload(chunk, fingerprint)
                 old = existing.get(identifier, {})
                 if (
                     old.get("embedding_signature") != EMBEDDING_SIGNATURE

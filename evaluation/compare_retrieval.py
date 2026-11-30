@@ -1,13 +1,15 @@
-"""Compare dense, BM25 and hybrid on the same questions without writing to Qdrant."""
+"""Compare retrieval modes with optional reranking on the same six questions."""
 
 import argparse
 import json
 from collections import Counter
+from dataclasses import asdict
 
 from src.retrieval.bm25 import get_keyword_index
 from src.retrieval.cli import open_vector_store
 from src.retrieval.corpus import PROCESSED_DIR, read_chunks
 from src.retrieval.hybrid import DEFAULT_CANDIDATES, DEFAULT_RRF_CONSTANT, fuse
+from src.retrieval.reranker import DEFAULT_CANDIDATE_K, RerankConfig, rerank
 
 QUESTIONS = (
     ("concept", "What does the Access and Mobility Management Function do in the 5G core?", None),
@@ -22,15 +24,21 @@ QUESTIONS = (
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--rerank", action="store_true")
+    parser.add_argument("--candidate-k", type=int, default=DEFAULT_CANDIDATE_K)
     args = parser.parse_args()
     if args.top_k < 1:
         parser.error("--top-k must be positive")
+    if args.rerank and args.candidate_k < args.top_k:
+        parser.error("--candidate-k must be at least --top-k when reranking")
+    config = RerankConfig.from_env() if args.rerank else None
 
     rows = read_chunks(sorted(PROCESSED_DIR.glob("*-chunks.json")))
     editions = Counter((c.specification_id, c.release, c.version) for c in rows)
     keyword_index = get_keyword_index()
     results = []
-    limit = max(DEFAULT_CANDIDATES, args.top_k)
+    pool_size = args.candidate_k if args.rerank else args.top_k
+    limit = max(DEFAULT_CANDIDATES, pool_size)
     with open_vector_store() as store:
         coverage = [
             {
@@ -45,20 +53,22 @@ def main() -> None:
         for category, question, specification in QUESTIONS:
             dense = store.search(question, limit, specification)
             bm25 = keyword_index.search(question, limit, specification)
-            hybrid = fuse(dense[:DEFAULT_CANDIDATES], bm25[:DEFAULT_CANDIDATES], args.top_k)
+            hybrid = fuse(dense[:DEFAULT_CANDIDATES], bm25[:DEFAULT_CANDIDATES], pool_size)
+            rankings = {}
+            for mode, hits in (("dense", dense), ("bm25", bm25), ("hybrid", hybrid)):
+                rankings[mode] = [
+                    {"rank": rank, **hit} for rank, hit in enumerate(hits[: args.top_k], start=1)
+                ]
+                if config is not None:
+                    rankings[f"{mode}+rerank"] = rerank(
+                        question, hits[:pool_size], args.top_k, config
+                    )
             results.append(
                 {
                     "category": category,
                     "question": question,
                     "specification_filter": specification,
-                    "results": {
-                        mode: [{"rank": rank, **hit} for rank, hit in enumerate(hits, start=1)]
-                        for mode, hits in (
-                            ("dense", dense[: args.top_k]),
-                            ("bm25", bm25[: args.top_k]),
-                            ("hybrid", hybrid),
-                        )
-                    },
+                    "results": rankings,
                 }
             )
         for edition in coverage:
@@ -71,6 +81,7 @@ def main() -> None:
                 "top_k": args.top_k,
                 "candidates_per_method": DEFAULT_CANDIDATES,
                 "rrf_constant": DEFAULT_RRF_CONSTANT,
+                "reranking": asdict(config) | {"candidate_k": pool_size} if config else None,
                 "corpus_coverage": coverage,
                 "questions": results,
             },

@@ -35,7 +35,6 @@ def test_technical_terms_survive_case_whitespace_and_dash_variations() -> None:
         "t3510",
         "5gmm-registered",
         "5gmm",
-        "registered",
         "registration",
         "request",
         "5.5.1.2.5a",
@@ -68,7 +67,7 @@ def test_bm25_indexes_title_section_and_content_with_match_only_results() -> Non
         assert hits[0]["score"] > 0
         assert hits[0]["text"] == "The UE starts T3510. T3510 is running."
     assert [hit["chunk_id"] for hit in index.search("#22", 5)] == ["b"]
-    for query in ("T9999", "the and of", ""):
+    for query in ("T9999", "the and of", "unknown-or-request", ""):
         assert index.search(query, 5) == []
     assert KeywordIndex([]).search("t3510", 5) == []
 

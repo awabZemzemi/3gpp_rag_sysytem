@@ -16,6 +16,7 @@ from .bm25 import get_keyword_index
 from .corpus import PROCESSED_DIR, read_chunks
 from .embeddings import DEFAULT_BATCH_SIZE, get_model
 from .hybrid import DEFAULT_CANDIDATES, DEFAULT_RRF_CONSTANT, fuse
+from .reranker import DEFAULT_CANDIDATE_K, RerankConfig, rerank
 from .vector_store import VectorStore
 
 
@@ -65,18 +66,27 @@ def _index(files: list[Path], batch_size: int) -> None:
         print(f"Total command time: {perf_counter() - start:.1f}s")
 
 
+def _retrieve(question: str, args: argparse.Namespace, limit: int) -> list[dict]:
+    if args.mode == "bm25":
+        return get_keyword_index().search(question, limit, args.specification)
+    with open_vector_store() as store:
+        if args.mode == "dense":
+            return store.search(question, limit, args.specification)
+        dense = store.search(question, args.dense_candidates, args.specification)
+    bm25 = get_keyword_index().search(question, args.bm25_candidates, args.specification)
+    return fuse(dense, bm25, limit, args.rrf_constant)
+
+
 def _search(args: argparse.Namespace) -> list[dict]:
     question = args.question.strip()
     if not question:
         raise ValueError("Question must contain text.")
-    if args.mode == "bm25":
-        return get_keyword_index().search(question, args.top_k, args.specification)
-    with open_vector_store() as store:
-        if args.mode == "dense":
-            return store.search(question, args.top_k, args.specification)
-        dense = store.search(question, args.dense_candidates, args.specification)
-    bm25 = get_keyword_index().search(question, args.bm25_candidates, args.specification)
-    return fuse(dense, bm25, args.top_k, args.rrf_constant)
+    if not args.rerank:
+        return _retrieve(question, args, args.top_k)
+    if args.candidate_k < args.top_k:
+        raise ValueError("--candidate-k must be at least --top-k when reranking.")
+    config = RerankConfig.from_env()
+    return rerank(question, _retrieve(question, args, args.candidate_k), args.top_k, config)
 
 
 def run(command: str, argv: list[str]) -> None:
@@ -88,6 +98,8 @@ def run(command: str, argv: list[str]) -> None:
         parser.add_argument("question")
         parser.add_argument("--mode", choices=("dense", "bm25", "hybrid"), default="dense")
         parser.add_argument("--top-k", type=_positive_int, default=5)
+        parser.add_argument("--rerank", action="store_true", help="apply cross-encoder reranking")
+        parser.add_argument("--candidate-k", type=_positive_int, default=DEFAULT_CANDIDATE_K)
         parser.add_argument("--specification", help="exact specification ID, e.g. 'TS 24.501'")
         parser.add_argument("--dense-candidates", type=_positive_int, default=DEFAULT_CANDIDATES)
         parser.add_argument("--bm25-candidates", type=_positive_int, default=DEFAULT_CANDIDATES)

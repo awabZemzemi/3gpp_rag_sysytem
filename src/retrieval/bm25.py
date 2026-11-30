@@ -31,7 +31,11 @@ def tokenize(text: str) -> list[str]:
         elif word not in _STOP_WORDS:
             tokens.append(word)
             if "-" in word:
-                tokens.extend(part for part in word.split("-") if part not in _STOP_WORDS)
+                tokens.extend(
+                    part
+                    for part in word.split("-")
+                    if any(c.isalpha() for c in part) and any(c.isdigit() for c in part)
+                )
     return tokens
 
 
