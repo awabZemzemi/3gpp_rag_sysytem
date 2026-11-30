@@ -52,7 +52,11 @@ class KeywordIndex:
         terms = set(tokenize(question))
         if not terms or self._index is None:
             return []
-        scope = range(len(self._chunks)) if specification is None else self._by_spec.get(specification, [])
+        scope = (
+            range(len(self._chunks))
+            if specification is None
+            else self._by_spec.get(specification, [])
+        )
         # Score alone cannot distinguish a no-match from a hit with zero IDF.
         candidates = [i for i in scope if not terms.isdisjoint(self._index.doc_freqs[i])]
         if not candidates:
@@ -63,7 +67,8 @@ class KeywordIndex:
             key=lambda hit: (-hit[1], self._chunks[hit[0]].chunk_id),
         )
         return [
-            self._chunks[i].model_dump(mode="json") | {"score": score} for i, score in ranked[:top_k]
+            self._chunks[i].model_dump(mode="json") | {"score": score}
+            for i, score in ranked[:top_k]
         ]
 
 

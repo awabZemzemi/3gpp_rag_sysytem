@@ -1,8 +1,9 @@
 # 5G-RAG
 
 Phase 1 ingests official 3GPP Word specifications into structured sections and chunks.
-Phase 2 embeds those chunks and searches them with local Qdrant. The corpus uses two Release 18
-editions, **TS 23.501 V18.12.0** for 5G architecture and **TS 24.501 V18.14.0** for the NAS protocol.
+Phase 2 embeds those chunks and searches them with local Qdrant. Phase 3 adds BM25 and hybrid search.
+The corpus uses two Release 18 editions, **TS 23.501 V18.12.0** for 5G architecture and
+**TS 24.501 V18.14.0** for the NAS protocol.
 
 ## Install and run
 
@@ -43,16 +44,37 @@ API on localhost and stores the collection in a named volume that persists acros
 inputs for a run. The command reports elapsed time, counts by edition, and how many points it
 embedded, updated, or skipped.
 
-The first retrieval command downloads BAAI/bge-m3 to the Hugging Face cache. Indexing and search
-run the same model locally with automatic CPU or GPU selection. The index uses normalized dense
-embeddings of the section title and chunk text. Search returns ranked JSON with cosine scores,
-original chunk text, and source metadata. The optional specification filter matches the identifier
-exactly. With no filter, search covers the whole collection.
+The first command that uses dense retrieval downloads BAAI/bge-m3 to the Hugging Face cache.
+Indexing and search run the same model locally with automatic CPU or GPU selection. The vector
+index uses normalized dense embeddings of the section title and chunk text.
 
 Point IDs are stable across reruns, and unchanged embedding inputs reuse their stored vectors.
 Indexing retains points absent from a new export. A collection with an incompatible vector
 configuration produces an error. On limited hardware, use a smaller `--batch-size` to reduce peak
 memory. The CLI reports an error if a text exceeds the model's token limit.
+
+## Retrieval modes
+
+```bash
+uv run --locked main.py search 'T3510' --mode bm25 --specification 'TS 24.501'
+uv run --locked main.py search 'What does the AMF do in the 5G core?' --mode dense
+uv run --locked main.py search 'How is S-NSSAI used for network slicing?' --mode hybrid \
+  --top-k 5 --dense-candidates 20 --bm25-candidates 20 --rrf-constant 60
+```
+
+All modes return ranked JSON with the original chunk text and source metadata. `--mode dense` is
+the default, and `score` is cosine similarity. BM25 builds a keyword index once per process from
+the `*-chunks.json` files, using section titles, section numbers, and chunk text. It works with
+the local exports alone and scores only chunks with a matching token. Tokenization handles
+identifiers such as `T3510`, `5GMM`, `8.2.6.1`, and `#22`. NAS message names remain sequences of
+searchable words. BM25 uses corpus-wide term statistics when the results are filtered.
+
+Hybrid search applies reciprocal rank fusion to the two candidate lists. For each method's
+one-based rank `r`, the chunk gets `1 / (constant + r)`. It adds those contributions by chunk ID
+and returns the top `--top-k` chunks. Hybrid `score` is the fused value. `dense_score`, `dense_rank`,
+`bm25_score`, and `bm25_rank` retain each method's contribution, with `null` for missing candidates.
+The optional `--specification` filter applies to each mode before it selects its top results.
+Scores have different scales across the three modes.
 
 ## Extraction and chunking
 
@@ -86,7 +108,19 @@ uv run --locked ruff format --check .
 
 The tests generate small Word XML fixtures for heading hierarchy, metadata validation, contents
 exclusion, native and nested tables, chunk boundaries, overlap, IDs, and CLI exports. Retrieval
-unit tests mock the model and Qdrant.
+unit tests mock the model and Qdrant and cover technical tokenization, match-only BM25, filtering,
+and RRF.
+
+Once Qdrant has both complete editions, compare all three modes on the same six questions.
+
+```bash
+uv run --locked python -m evaluation.compare_retrieval --top-k 5 \
+  > data/processed/retrieval-comparison.json
+```
+
+The report records dense coverage before and after the run, plus the ranked sections, metadata,
+original text, and scores for each mode. The question set covers AMF responsibilities, a NAS
+message, a clause identifier, a timer, a cause code, and network slicing across both specifications.
 
 The supplied TS 24.501 V18.14.0 source has SHA-256
 `69fea453ed28e30d987140639ce698ee6acd90832ae1f9b8095d51727ee366d3`. The exported headings,

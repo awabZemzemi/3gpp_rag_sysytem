@@ -2,41 +2,21 @@ import argparse
 import json
 import os
 import sys
-from contextlib import closing
+from collections import defaultdict
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from pathlib import Path
 from time import perf_counter
 
 from dotenv import load_dotenv
-from pydantic import TypeAdapter, ValidationError
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
-from src.ingestion.schemas import Chunk
-
+from .bm25 import get_keyword_index
+from .corpus import PROCESSED_DIR, read_chunks
 from .embeddings import DEFAULT_BATCH_SIZE, get_model
+from .hybrid import DEFAULT_CANDIDATES, DEFAULT_RRF_CONSTANT, fuse
 from .vector_store import VectorStore
-
-_chunk_list = TypeAdapter(list[Chunk])
-
-
-def _read_chunks(paths: list[Path]) -> dict[tuple[str, int, str], list[Chunk]]:
-    groups: dict[tuple[str, int, str], list[Chunk]] = {}
-    seen: set[str] = set()
-    for path in paths:
-        try:
-            chunks = _chunk_list.validate_json(path.read_bytes())
-        except ValidationError as exc:
-            raise ValueError(f"Invalid chunk export {path}: {exc}") from exc
-        for chunk in chunks:
-            if chunk.chunk_id in seen:
-                raise ValueError(f"Duplicate chunk ID {chunk.chunk_id!r} in {path}.")
-            seen.add(chunk.chunk_id)
-            groups.setdefault((chunk.specification_id, chunk.release, chunk.version), []).append(
-                chunk
-            )
-    if not groups:
-        raise ValueError("No chunks found. Run ingestion or supply processed chunk JSON files.")
-    return groups
 
 
 def _positive_int(value: str) -> int:
@@ -46,6 +26,59 @@ def _positive_int(value: str) -> int:
     return number
 
 
+@contextmanager
+def open_vector_store(*, create: bool = False) -> Iterator[VectorStore]:
+    load_dotenv(Path(".env"), override=False)
+    url = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
+    collection = os.environ.get("QDRANT_COLLECTION", "3gpp_5g_chunks")
+    with closing(QdrantClient(url=url, timeout=30)) as client:
+        client.get_collections()
+        dimension = get_model().get_embedding_dimension()
+        if dimension is None or dimension < 1:
+            raise ValueError("The embedding model did not report a vector dimension.")
+        store = VectorStore(client, collection, dimension)
+        store.check_collection(create=create)
+        yield store
+
+
+def _index(files: list[Path], batch_size: int) -> None:
+    start = perf_counter()
+    groups = defaultdict(list)
+    for chunk in read_chunks(files or sorted(PROCESSED_DIR.glob("*-chunks.json"))):
+        groups[(chunk.specification_id, chunk.release, chunk.version)].append(chunk)
+    with open_vector_store(create=True) as store:
+        print(
+            f"Qdrant collection {store.collection} · {store.dimension} dimensions · "
+            f"{get_model().device}"
+        )
+        for (specification, release, version), chunks in groups.items():
+            spec_start = perf_counter()
+            label = f"{specification} V{version} (Release {release})"
+            print(f"Indexing {label} · {len(chunks):,} input chunks", flush=True)
+            stats = store.index(chunks, batch_size)
+            total = store.count(specification, release, version)
+            print(
+                f"{label} · {total:,} indexed · {stats.embedded:,} embedded · "
+                f"{stats.metadata_updated:,} metadata updates · "
+                f"{stats.unchanged:,} unchanged · {perf_counter() - spec_start:.1f}s"
+            )
+        print(f"Total command time: {perf_counter() - start:.1f}s")
+
+
+def _search(args: argparse.Namespace) -> list[dict]:
+    question = args.question.strip()
+    if not question:
+        raise ValueError("Question must contain text.")
+    if args.mode == "bm25":
+        return get_keyword_index().search(question, args.top_k, args.specification)
+    with open_vector_store() as store:
+        if args.mode == "dense":
+            return store.search(question, args.top_k, args.specification)
+        dense = store.search(question, args.dense_candidates, args.specification)
+    bm25 = get_keyword_index().search(question, args.bm25_candidates, args.specification)
+    return fuse(dense, bm25, args.top_k, args.rrf_constant)
+
+
 def run(command: str, argv: list[str]) -> None:
     parser = argparse.ArgumentParser(prog=f"{Path(sys.argv[0]).name} {command}")
     if command == "index":
@@ -53,48 +86,19 @@ def run(command: str, argv: list[str]) -> None:
         parser.add_argument("--batch-size", type=_positive_int, default=DEFAULT_BATCH_SIZE)
     else:
         parser.add_argument("question")
+        parser.add_argument("--mode", choices=("dense", "bm25", "hybrid"), default="dense")
         parser.add_argument("--top-k", type=_positive_int, default=5)
         parser.add_argument("--specification", help="exact specification ID, e.g. 'TS 24.501'")
+        parser.add_argument("--dense-candidates", type=_positive_int, default=DEFAULT_CANDIDATES)
+        parser.add_argument("--bm25-candidates", type=_positive_int, default=DEFAULT_CANDIDATES)
+        parser.add_argument("--rrf-constant", type=_positive_int, default=DEFAULT_RRF_CONSTANT)
     args = parser.parse_args(argv)
 
     try:
-        start = perf_counter()
         if command == "index":
-            paths = args.files or sorted(Path("data/processed").glob("*-chunks.json"))
-            groups = _read_chunks(paths)
+            _index(args.files, args.batch_size)
         else:
-            question = args.question.strip()
-            if not question:
-                raise ValueError("Question must contain text.")
-        load_dotenv(Path(".env"), override=False)
-        url = os.environ.get("QDRANT_URL", "http://127.0.0.1:6333")
-        collection = os.environ.get("QDRANT_COLLECTION", "3gpp_5g_chunks")
-        with closing(QdrantClient(url=url, timeout=30)) as client:
-            client.get_collections()
-            model = get_model()
-            dimension = model.get_embedding_dimension()
-            if dimension is None or dimension < 1:
-                raise ValueError("The embedding model did not report a vector dimension.")
-            store = VectorStore(client, collection, dimension)
-            store.check_collection(create=command == "index")
-            if command == "index":
-                print(f"Qdrant collection {collection} · {dimension} dimensions · {model.device}")
-                for (specification, release, version), chunks in groups.items():
-                    spec_start = perf_counter()
-                    label = f"{specification} V{version} (Release {release})"
-                    print(f"Indexing {label} · {len(chunks):,} input chunks", flush=True)
-                    stats = store.index(chunks, args.batch_size)
-                    total = store.count(specification, release, version)
-                    print(
-                        f"{label} · {total:,} indexed · {stats.embedded:,} embedded · "
-                        f"{stats.metadata_updated:,} metadata updates · "
-                        f"{stats.unchanged:,} unchanged "
-                        f"· {perf_counter() - spec_start:.1f}s"
-                    )
-                print(f"Total command time: {perf_counter() - start:.1f}s")
-            else:
-                results = store.search(question, args.top_k, args.specification)
-                print(json.dumps(results, ensure_ascii=False, indent=2))
+            print(json.dumps(_search(args), ensure_ascii=False, indent=2))
     except (
         OSError,
         ValueError,
