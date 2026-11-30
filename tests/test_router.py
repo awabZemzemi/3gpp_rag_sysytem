@@ -8,13 +8,14 @@ import pytest
 from groq import APIConnectionError, APIStatusError, APITimeoutError
 
 from evaluation.compare_routing import LabelledQuestion, score_retrieval
+from src import groq_client
 from src.retrieval import cli, router
 
 
 @pytest.fixture
 def groq_create(monkeypatch):
     client = Mock()
-    monkeypatch.setattr(router, "_client", lambda: client)
+    monkeypatch.setattr(router, "get_groq_client", lambda: client)
     return client.chat.completions.create
 
 
@@ -110,9 +111,9 @@ def test_api_errors_fall_back_without_retry_or_error_body(groq_create, error, re
 
 def test_client_is_lazy_cached_and_rejects_wrong_model(monkeypatch):
     factory = Mock()
-    monkeypatch.setattr(router, "Groq", factory)
-    monkeypatch.setattr(router, "load_dotenv", Mock())
-    router._client.cache_clear()
+    monkeypatch.setattr(groq_client, "Groq", factory)
+    monkeypatch.setattr(groq_client, "load_dotenv", Mock())
+    groq_client._client.cache_clear()
     try:
         monkeypatch.delenv("GROQ_API_KEY", raising=False)
         with pytest.raises(ValueError, match="Configure GROQ_API_KEY"):
@@ -123,12 +124,12 @@ def test_client_is_lazy_cached_and_rejects_wrong_model(monkeypatch):
             router.route_question("A question")
         factory.assert_not_called()
         monkeypatch.setenv("GROQ_MODEL", router.GROQ_MODEL)
-        assert router._client() is router._client()
+        assert groq_client.get_groq_client() is groq_client.get_groq_client()
         factory.assert_called_once()
         assert factory.call_args.kwargs["max_retries"] == 0
         assert factory.call_args.kwargs["timeout"] == 10.0
     finally:
-        router._client.cache_clear()
+        groq_client._client.cache_clear()
 
 
 @pytest.mark.parametrize("mode", ["dense", "bm25", "hybrid"])

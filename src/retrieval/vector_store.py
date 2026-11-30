@@ -48,6 +48,10 @@ def _point_filter(
     )
 
 
+class CollectionConfigurationError(ValueError):
+    pass
+
+
 class VectorStore:
     def __init__(self, client: QdrantClient, collection: str, dimension: int) -> None:
         self.client = client
@@ -57,7 +61,9 @@ class VectorStore:
     def check_collection(self, *, create: bool = False) -> None:
         if not self.client.collection_exists(self.collection):
             if not create:
-                raise ValueError(f"Collection {self.collection!r} is missing. Run index first.")
+                raise CollectionConfigurationError(
+                    f"Collection {self.collection!r} is missing. Run index first."
+                )
             try:
                 self.client.create_collection(
                     collection_name=self.collection,
@@ -75,7 +81,7 @@ class VectorStore:
             or vectors.size != self.dimension
             or vectors.distance != models.Distance.COSINE
         ):
-            raise ValueError(
+            raise CollectionConfigurationError(
                 f"Collection {self.collection!r} requires a single unnamed cosine vector "
                 f"of dimension {self.dimension}. Set QDRANT_COLLECTION to a compatible name."
             )

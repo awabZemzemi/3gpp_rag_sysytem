@@ -1,0 +1,242 @@
+import json
+from contextlib import nullcontext
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import httpx
+import pytest
+from groq import APIStatusError, APITimeoutError
+
+from src.generation import answer, context
+from src.retrieval import cli
+from src.retrieval.router import RoutingDecision
+
+
+def _hit(chunk_id: str, text: str, spec: str = "TS 23.501") -> dict:
+    return {
+        "chunk_id": chunk_id,
+        "specification_id": spec,
+        "release": 18,
+        "version": "18.12.0" if spec == "TS 23.501" else "18.14.0",
+        "section_number": "6.2.1" if spec == "TS 23.501" else "10.2",
+        "section_title": "AMF" if spec == "TS 23.501" else "Timers",
+        "text": text,
+        "score": 0.6,
+    }
+
+
+@pytest.fixture(autouse=True)
+def fake_tokenizer(monkeypatch):
+    encoder = SimpleNamespace(encode_ordinary=lambda text: text.encode("utf-8"))
+    monkeypatch.setattr(context.tiktoken, "get_encoding", lambda name: encoder)
+
+
+@pytest.fixture
+def groq_create(monkeypatch):
+    client = Mock()
+    monkeypatch.setattr(answer, "get_groq_client", lambda: client)
+    return client.chat.completions.create
+
+
+def _reply(text: str, insufficient: bool = False):
+    return SimpleNamespace(
+        choices=[
+            SimpleNamespace(
+                message=SimpleNamespace(
+                    content=json.dumps(
+                        {
+                            "answer": text,
+                            "insufficient_evidence": insufficient,
+                        }
+                    )
+                )
+            )
+        ]
+    )
+
+
+def test_context_keeps_rank_and_metadata_skipping_duplicate_or_oversized_passages():
+    first = _hit("a", "AMF supports NAS signalling.")
+    timer = _hit("b", "T3510 | 15 s\nT3511 | 10 s", "TS 24.501")
+    huge = _hit("large", "Large table | " * 3000)
+    budget = context.build_context("Question?", [first, timer], 3000).token_count
+    result = context.build_context(
+        "Question?",
+        [first, _hit("duplicate", "AMF supports   NAS signalling."), huge, timer],
+        budget,
+    )
+    assert list(result.sources) == ["S1", "S2"]
+    assert result.sources["S1"].chunk_id == "a"
+    assert result.sources["S2"].text == timer["text"]
+    assert result.sources["S2"].release == 18 and result.sources["S2"].version == "18.14.0"
+    assert len(result.payload.encode()) == result.token_count <= budget
+    assert json.loads(result.payload)["question"] == "Question?"
+    assert context.build_context("Question?", [first], 1).sources == {}
+
+
+def test_context_escapes_literal_harmony_control_tokens():
+    question = "What is <|channel|>?"
+    text = "Passage with <|end|> control text."
+    result = context.build_context(question, [_hit("a", text)], 1000)
+    assert "<|" not in result.payload
+    assert json.loads(result.payload)["sources"][0]["text"] == text
+    assert json.loads(result.payload)["question"] == question
+
+
+def test_generation_returns_only_cited_sources_in_first_citation_order(groq_create):
+    evidence = context.build_context(
+        "Question?", [_hit("a", "AMF"), _hit("b", "Timer", "TS 24.501"), _hit("c", "Other")], 3000
+    )
+    groq_create.return_value = _reply("The timer is specified here [S2].\n\nSee AMF [S1] [S2].")
+    result = answer.generate_answer(evidence, 420)
+    assert not result.fallback_used and not result.insufficient_evidence
+    assert [citation.source_id for citation in result.citations] == ["S2", "S1"]
+    assert result.citations[0].model_dump() == {
+        "source_id": "S2",
+        "chunk_id": "b",
+        "specification_id": "TS 24.501",
+        "release": 18,
+        "version": "18.14.0",
+        "section_number": "10.2",
+        "section_title": "Timers",
+    }
+    kwargs = groq_create.call_args.kwargs
+    assert kwargs["messages"][-1]["content"] == evidence.payload
+    assert kwargs["max_completion_tokens"] == 420 and kwargs["model"] == "openai/gpt-oss-120b"
+    groq_create.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("Claim [S1] and [S7].", "invalid_citations"),
+        ("Claim [S1, S2].", "invalid_citations"),
+        ("Claim [S1", "invalid_citations"),
+        ("Claim [X1].", "invalid_citations"),
+        ("Claim with no source.", "uncited_answer"),
+        ("[S1]", "uncited_answer"),
+        ("Claim [S1].\n\nUnsupported procedure.", "uncited_answer"),
+        ("- Claim [S1].\n- Unsupported procedure.", "uncited_answer"),
+    ],
+)
+def test_invalid_or_missing_citations_suppress_generated_text(groq_create, text, reason):
+    evidence = context.build_context("Question?", [_hit("a", "AMF")], 1000)
+    groq_create.return_value = _reply(text)
+    result = answer.generate_answer(evidence, 512)
+    assert result.fallback_reason == reason and result.fallback_used
+    assert result.answer == answer.UNAVAILABLE and result.citations == []
+
+
+def test_insufficient_and_partial_evidence(groq_create):
+    evidence = context.build_context("Question?", [_hit("a", "AMF")], 1000)
+    groq_create.return_value = _reply("The AMF handles NAS signalling [S1].", insufficient=True)
+    partial = answer.generate_answer(evidence, 512)
+    assert partial.insufficient_evidence and answer.INSUFFICIENT in partial.answer
+    assert len(partial.citations) == 1 and partial.citations[0].chunk_id == "a"
+    groq_create.return_value = _reply("", insufficient=True)
+    none = answer.generate_answer(evidence, 512)
+    assert none.answer == answer.INSUFFICIENT and none.insufficient_evidence
+    assert none.citations == [] and not none.fallback_used
+
+
+def test_empty_context_skips_generation(monkeypatch):
+    factory = Mock()
+    monkeypatch.setattr(answer, "get_groq_client", factory)
+    for evidence in (
+        context.build_context("Question?", [], 100),
+        context.build_context("Question?", [_hit("a", "too big" * 200)], 100),
+    ):
+        result = answer.generate_answer(evidence, 512)
+        assert result.insufficient_evidence and result.generation_api_requests == 0
+    factory.assert_not_called()
+
+
+def test_rate_limited_route_does_not_send_a_second_request(monkeypatch, capsys):
+    generation = Mock()
+    monkeypatch.setattr(answer, "get_groq_client", generation)
+    mocked_retriever = Mock()
+    mocked_retriever.search.return_value = [_hit("a", "Evidence")]
+    monkeypatch.setattr(cli, "get_keyword_index", lambda: mocked_retriever)
+    monkeypatch.setattr(
+        cli,
+        "route_question",
+        lambda question: RoutingDecision(
+            route="BOTH",
+            rationale="Routing is unavailable.",
+            confidence=0,
+            fallback_used=True,
+            fallback_reason="rate_limited",
+            latency_ms=1,
+        ),
+    )
+    cli.run("ask", ["Question?", "--mode", "bm25"])
+    result = json.loads(capsys.readouterr().out)
+    mocked_retriever.search.assert_called_once_with("Question?", 5, None)
+    assert result["fallback_used"] and result["fallback_reason"] == "rate_limited"
+    assert result["citations"] == [] and result["generation_api_requests"] == 0
+    generation.assert_not_called()
+
+
+def test_rate_limit_timeout_and_invalid_json(groq_create):
+    evidence = context.build_context("Question?", [_hit("a", "AMF")], 1000)
+    request = httpx.Request("POST", "https://api.groq.com/")
+    for error, reason in (
+        (
+            APIStatusError(
+                "private details", response=httpx.Response(429, request=request), body={}
+            ),
+            "rate_limited",
+        ),
+        (APITimeoutError(request=request), "timeout"),
+    ):
+        groq_create.reset_mock()
+        groq_create.side_effect = error
+        result = answer.generate_answer(evidence, 512)
+        assert result.fallback_reason == reason and result.generation_api_requests == 1
+        assert "private details" not in result.model_dump_json()
+        groq_create.assert_called_once()
+    groq_create.side_effect = None
+    groq_create.return_value = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content="invalid JSON"))]
+    )
+    assert answer.generate_answer(evidence, 512).fallback_reason == "invalid_response"
+
+
+def test_ask_uses_existing_router_hybrid_filter_and_reranking(monkeypatch, capsys, groq_create):
+    order = []
+    decision = RoutingDecision(
+        route="TS_24_501", rationale="A NAS timer.", confidence=0.9, latency_ms=1
+    )
+    monkeypatch.setattr(cli, "route_question", lambda question: order.append("route") or decision)
+    dense = Mock()
+    keyword = Mock()
+
+    def retrieve(question, limit, specification):
+        assert order[0] == "route" and specification == "TS 24.501"
+        order.append("retrieve")
+        return [_hit("a", "Timer", "TS 24.501")]
+
+    def rerank(question, hits, top_k, config):
+        assert order[-1] == "retrieve"
+        order.append("rerank")
+        return hits
+
+    def generate(**kwargs):
+        assert order[-1] == "rerank"
+        order.append("generate")
+        return _reply("Timer information [S1].")
+
+    dense.search.side_effect = keyword.search.side_effect = retrieve
+    monkeypatch.setattr(cli, "open_vector_store", lambda: nullcontext(dense))
+    monkeypatch.setattr(cli, "get_keyword_index", lambda: keyword)
+    monkeypatch.setattr(cli, "rerank", rerank)
+    groq_create.side_effect = generate
+    cli.run("ask", ["T3510?", "--mode", "hybrid", "--rerank", "--max-generation-tokens", "300"])
+    payload = json.loads(capsys.readouterr().out)
+    assert order == ["route", "retrieve", "retrieve", "rerank", "generate"]
+    assert payload["question"] == "T3510?" and payload["routing"]["route"] == "TS_24_501"
+    assert (
+        payload["retrieval_mode"] == "hybrid"
+        and payload["citations"][0]["section_number"] == "10.2"
+    )
+    assert "results" not in payload and groq_create.call_args.kwargs["max_completion_tokens"] == 300

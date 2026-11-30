@@ -12,6 +12,9 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
+from src.generation.answer import GenerationConfig, generate_answer
+from src.generation.context import EvidenceContext, build_context
+
 from .bm25 import get_keyword_index
 from .corpus import PROCESSED_DIR, read_chunks
 from .embeddings import DEFAULT_BATCH_SIZE, get_model
@@ -80,7 +83,7 @@ def _retrieve(
     return fuse(dense, bm25, limit, args.rrf_constant)
 
 
-def _search(args: argparse.Namespace) -> list[dict] | dict:
+def retrieve_question(args: argparse.Namespace) -> dict:
     question = args.question.strip()
     if not question:
         raise ValueError("Question must contain text.")
@@ -109,8 +112,6 @@ def _search(args: argparse.Namespace) -> list[dict] | dict:
     hits = _retrieve(question, args, limit, specification)
     if args.rerank:
         hits = rerank(question, hits, args.top_k, RerankConfig.from_env())
-    if routing is None:
-        return hits
     return {
         "question": args.question,
         "routing": routing,
@@ -118,6 +119,24 @@ def _search(args: argparse.Namespace) -> list[dict] | dict:
         "retrieval_mode": args.mode,
         "results": hits,
     }
+
+
+def _search(args: argparse.Namespace) -> list[dict] | dict:
+    result = retrieve_question(args)
+    return result if args.route else result["results"]
+
+
+def ask_question(args: argparse.Namespace) -> tuple[dict, list[dict], EvidenceContext]:
+    config = GenerationConfig.from_env(args.context_tokens, args.max_generation_tokens)
+    retrieval = retrieve_question(args)
+    hits = retrieval.pop("results")
+    context = build_context(args.question, hits, config.context_tokens)
+    reason = (retrieval["routing"] or {}).get("fallback_reason")
+    blocked = (
+        reason if reason in {"rate_limited", "authentication_error", "model_unavailable"} else None
+    )
+    generated = generate_answer(context, config.max_generation_tokens, blocked_reason=blocked)
+    return retrieval | generated.model_dump(mode="json"), hits, context
 
 
 def run(command: str, argv: list[str]) -> None:
@@ -140,7 +159,10 @@ def run(command: str, argv: list[str]) -> None:
         routing = parser.add_mutually_exclusive_group()
         routing.add_argument("--route", action="store_true", help="route using Groq before search")
         routing.add_argument("--no-route", dest="route", action="store_false")
-        parser.set_defaults(route=False)
+        parser.set_defaults(route=command == "ask")
+        if command == "ask":
+            parser.add_argument("--context-tokens", type=_positive_int)
+            parser.add_argument("--max-generation-tokens", type=_positive_int)
     args = parser.parse_args(argv)
 
     try:
@@ -151,6 +173,9 @@ def run(command: str, argv: list[str]) -> None:
             print(
                 json.dumps({"question": args.question, **result.model_dump()}, ensure_ascii=False)
             )
+        elif command == "ask":
+            answer, _, _ = ask_question(args)
+            print(json.dumps(answer, ensure_ascii=False, indent=2))
         else:
             print(json.dumps(_search(args), ensure_ascii=False, indent=2))
     except (
