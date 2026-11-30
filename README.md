@@ -3,6 +3,7 @@
 Phase 1 ingests official 3GPP Word specifications into structured sections and chunks.
 Phase 2 embeds those chunks and searches them with local Qdrant. Phase 3 adds BM25 and hybrid search.
 Phase 4 adds optional cross-encoder reranking.
+Phase 5 adds optional query routing through GroqCloud.
 The corpus uses two Release 18 editions, **TS 23.501 V18.12.0** for 5G architecture and
 **TS 24.501 V18.14.0** for the NAS protocol.
 
@@ -134,6 +135,36 @@ The cross-encoder scores each question with the passage title and text. Long inp
 truncated for scoring, while the returned source text remains complete. Reranking can only
 promote chunks already in its candidate pool. Smaller pools reduce CPU cost.
 
+## Automatic query routing
+
+Copy `.env.example` to `.env` if you do not already have a local `.env` file. Set `GROQ_API_KEY`
+from your GroqCloud account and keep `GROQ_MODEL=openai/gpt-oss-120b`. Environment values override
+`.env`. The `.env` file is ignored by Git.
+
+```bash
+uv run --locked main.py route 'What is the role of the UPF?'
+uv run --locked main.py search 'What is the role of the UPF?' --route --mode hybrid
+uv run --locked main.py search 'Which IEs are in REGISTRATION REQUEST?' \
+  --route --mode hybrid --rerank --candidate-k 20 --top-k 5
+uv run --locked main.py search 'What is the role of the UPF?' --no-route --mode hybrid
+```
+
+Groq receives the question for classification. The returned route selects `TS 23.501`,
+`TS 24.501`, or both before dense or BM25 retrieval. Hybrid applies the same filter to both
+retrievers before RRF. Cross-encoder reranking runs after retrieval. An explicit `--specification`
+filter takes precedence and skips the API call.
+
+Routing is opt-in. A routed search wraps the existing hits in a JSON object with the original
+question, retrieval mode, selected specification filter, and routing diagnostics. Searches
+without routing retain the original JSON array. The `route` command runs classification alone.
+
+The router reuses one Groq client per process and sends at most one request per routed question.
+It uses JSON Object Mode followed by Pydantic validation, with temperature zero, low reasoning
+effort, a 384-token completion cap, a 10-second timeout, and zero retries. A confidence below
+0.75, malformed output, rate limiting, authentication failure, service error, or timeout searches
+both specifications and records a reason code. A missing `GROQ_API_KEY` produces a configuration
+error before any API request. Confidence is the model's self-assessment.
+
 ## Extraction and chunking
 
 - The parser reads the main document part in the DOCX package. The supplied file uses
@@ -170,6 +201,21 @@ unit tests mock the model and Qdrant and cover technical tokenization, match-onl
 and RRF.
 Reranking tests mock CrossEncoder inference and check ranks, scores, and preservation of the
 retrieved candidates.
+Routing unit tests mock Groq. The live routing benchmark sends the manually labelled questions
+in `evaluation/routing_questions.json` to GroqCloud, once per evaluated question.
+
+```bash
+uv run --locked python -m evaluation.compare_routing --mode hybrid --top-k 5 \
+  > data/processed/routing-comparison.json
+```
+
+The benchmark records routing accuracy, specification-set accuracy, mean clause precision and
+recall, out-of-scope specification hits, routing latency, fallback frequency, and API requests
+attempted. Precision and recall use unique clauses and the supplied relevance labels. The labels
+are a small, non-exhaustive reference set. Specification-set accuracy checks whether the top
+results contain exactly the labelled source specifications. Cases without evidence labels are
+excluded from these retrieval metrics. The benchmark stops if Groq rejects the configuration,
+rate-limits the request, or reports an unavailable model.
 
 Once Qdrant has both complete editions, compare all three modes on the same six questions.
 
