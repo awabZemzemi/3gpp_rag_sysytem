@@ -5,6 +5,7 @@ description = "Structural ingestion and hybrid retrieval for 3GPP 5G specificati
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "groq>=1.7,<2",
     "numpy>=1.26,<3",
     "pydantic>=2.10,<3",
     "python-dotenv>=1.1,<2",

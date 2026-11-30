@@ -1,0 +1,63 @@
+[
+  {
+    "id": "amf-role", "category": "architecture", "expected_route": "TS_23_501",
+    "question": "What does the Access and Mobility Management Function do in the 5G core?",
+    "expected_specifications": ["TS 23.501"],
+    "relevant_clauses": [["TS 23.501", "6.2.1"]]
+  },
+  {
+    "id": "registration-message", "category": "nas", "expected_route": "TS_24_501",
+    "question": "What information elements are in the 5GS REGISTRATION REQUEST?",
+    "expected_specifications": ["TS 24.501"],
+    "relevant_clauses": [["TS 24.501", "8.2.6.1"]]
+  },
+  {
+    "id": "bare-clause", "category": "ambiguous", "expected_route": "BOTH",
+    "question": "8.2.6.1",
+    "expected_specifications": ["TS 24.501"],
+    "relevant_clauses": [["TS 24.501", "8.2.6.1"]],
+    "label_note": "A bare clause number does not name a specification. This clause exists only in the NAS edition of this corpus."
+  },
+  {
+    "id": "timer", "category": "nas", "expected_route": "TS_24_501",
+    "question": "T3510",
+    "expected_specifications": ["TS 24.501"],
+    "relevant_clauses": [["TS 24.501", "10.2"]]
+  },
+  {
+    "id": "cause", "category": "nas", "expected_route": "TS_24_501",
+    "question": "5GMM cause #22",
+    "expected_specifications": ["TS 24.501"],
+    "relevant_clauses": [["TS 24.501", "A.3"], ["TS 24.501", "5.5.1.2.5"], ["TS 24.501", "5.5.1.3.5"]]
+  },
+  {
+    "id": "slicing-registration", "category": "cross-specification", "expected_route": "BOTH",
+    "question": "How is S-NSSAI used for network slicing and NAS registration?",
+    "expected_specifications": ["TS 23.501", "TS 24.501"],
+    "relevant_clauses": [["TS 23.501", "5.15.2.1"], ["TS 24.501", "5.5.1.2.4"], ["TS 24.501", "5.5.1.3.4"]]
+  },
+  {
+    "id": "upf-role", "category": "architecture", "expected_route": "TS_23_501",
+    "question": "What is the role of the UPF?",
+    "expected_specifications": ["TS 23.501"],
+    "relevant_clauses": [["TS 23.501", "6.2.3"]]
+  },
+  {
+    "id": "qos-profile", "category": "architecture", "expected_route": "TS_23_501",
+    "question": "How is a QoS profile defined for a 5G QoS flow?",
+    "expected_specifications": ["TS 23.501"],
+    "relevant_clauses": [["TS 23.501", "5.7.1.2"]]
+  },
+  {
+    "id": "registration-architecture-and-signaling", "category": "cross-specification", "expected_route": "BOTH",
+    "question": "How does the AMF's architectural role relate to the NAS REGISTRATION REQUEST message it receives?",
+    "expected_specifications": ["TS 23.501", "TS 24.501"],
+    "relevant_clauses": [["TS 23.501", "6.2.1"], ["TS 24.501", "8.2.6.1"]]
+  },
+  {
+    "id": "underspecified", "category": "ambiguous", "expected_route": "BOTH",
+    "question": "What happens next?",
+    "expected_specifications": [],
+    "relevant_clauses": []
+  }
+]

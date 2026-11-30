@@ -17,6 +17,7 @@ from .corpus import PROCESSED_DIR, read_chunks
 from .embeddings import DEFAULT_BATCH_SIZE, get_model
 from .hybrid import DEFAULT_CANDIDATES, DEFAULT_RRF_CONSTANT, fuse
 from .reranker import DEFAULT_CANDIDATE_K, RerankConfig, rerank
+from .router import ROUTE_SPECIFICATIONS, route_question
 from .vector_store import VectorStore
 
 
@@ -66,27 +67,57 @@ def _index(files: list[Path], batch_size: int) -> None:
         print(f"Total command time: {perf_counter() - start:.1f}s")
 
 
-def _retrieve(question: str, args: argparse.Namespace, limit: int) -> list[dict]:
+def _retrieve(
+    question: str, args: argparse.Namespace, limit: int, specification: str | None
+) -> list[dict]:
     if args.mode == "bm25":
-        return get_keyword_index().search(question, limit, args.specification)
+        return get_keyword_index().search(question, limit, specification)
     with open_vector_store() as store:
         if args.mode == "dense":
-            return store.search(question, limit, args.specification)
-        dense = store.search(question, args.dense_candidates, args.specification)
-    bm25 = get_keyword_index().search(question, args.bm25_candidates, args.specification)
+            return store.search(question, limit, specification)
+        dense = store.search(question, args.dense_candidates, specification)
+    bm25 = get_keyword_index().search(question, args.bm25_candidates, specification)
     return fuse(dense, bm25, limit, args.rrf_constant)
 
 
-def _search(args: argparse.Namespace) -> list[dict]:
+def _search(args: argparse.Namespace) -> list[dict] | dict:
     question = args.question.strip()
     if not question:
         raise ValueError("Question must contain text.")
-    if not args.rerank:
-        return _retrieve(question, args, args.top_k)
-    if args.candidate_k < args.top_k:
+    if args.rerank and args.candidate_k < args.top_k:
         raise ValueError("--candidate-k must be at least --top-k when reranking.")
-    config = RerankConfig.from_env()
-    return rerank(question, _retrieve(question, args, args.candidate_k), args.top_k, config)
+    specification = args.specification
+    routing = None
+    if args.route:
+        if specification is None:
+            decision = route_question(args.question)
+            specification = decision.specification
+            routing = decision.model_dump(mode="json") | {"source": "groq"}
+        else:
+            routing = {
+                "source": "manual",
+                "route": next(
+                    (r for r, spec in ROUTE_SPECIFICATIONS.items() if spec == specification), None
+                ),
+                "rationale": "Used the explicit specification filter.",
+                "confidence": None,
+                "fallback_used": False,
+                "fallback_reason": None,
+                "api_requests": 0,
+            }
+    limit = args.candidate_k if args.rerank else args.top_k
+    hits = _retrieve(question, args, limit, specification)
+    if args.rerank:
+        hits = rerank(question, hits, args.top_k, RerankConfig.from_env())
+    if routing is None:
+        return hits
+    return {
+        "question": args.question,
+        "routing": routing,
+        "specification_filter": specification,
+        "retrieval_mode": args.mode,
+        "results": hits,
+    }
 
 
 def run(command: str, argv: list[str]) -> None:
@@ -94,6 +125,8 @@ def run(command: str, argv: list[str]) -> None:
     if command == "index":
         parser.add_argument("files", type=Path, nargs="*", help="processed chunk JSON files")
         parser.add_argument("--batch-size", type=_positive_int, default=DEFAULT_BATCH_SIZE)
+    elif command == "route":
+        parser.add_argument("question")
     else:
         parser.add_argument("question")
         parser.add_argument("--mode", choices=("dense", "bm25", "hybrid"), default="dense")
@@ -104,11 +137,20 @@ def run(command: str, argv: list[str]) -> None:
         parser.add_argument("--dense-candidates", type=_positive_int, default=DEFAULT_CANDIDATES)
         parser.add_argument("--bm25-candidates", type=_positive_int, default=DEFAULT_CANDIDATES)
         parser.add_argument("--rrf-constant", type=_positive_int, default=DEFAULT_RRF_CONSTANT)
+        routing = parser.add_mutually_exclusive_group()
+        routing.add_argument("--route", action="store_true", help="route using Groq before search")
+        routing.add_argument("--no-route", dest="route", action="store_false")
+        parser.set_defaults(route=False)
     args = parser.parse_args(argv)
 
     try:
         if command == "index":
             _index(args.files, args.batch_size)
+        elif command == "route":
+            result = route_question(args.question)
+            print(
+                json.dumps({"question": args.question, **result.model_dump()}, ensure_ascii=False)
+            )
         else:
             print(json.dumps(_search(args), ensure_ascii=False, indent=2))
     except (
