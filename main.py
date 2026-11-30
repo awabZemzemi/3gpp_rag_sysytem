@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 from statistics import mean, median
@@ -21,8 +22,11 @@ def _write_json(path: Path, records: Iterable[BaseModel]) -> None:
         output.write("\n]\n")
 
 
-def main() -> None:
-    cli = argparse.ArgumentParser(description="Ingest a 3GPP Word specification into JSON.")
+def _ingest(argv: list[str]) -> None:
+    cli = argparse.ArgumentParser(
+        description="Ingest a 3GPP Word specification into JSON.",
+        epilog="Use index --help or search --help for dense retrieval commands.",
+    )
     cli.add_argument("document", type=Path, help="path to the 3GPP .docx file")
     cli.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     cli.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
@@ -30,7 +34,7 @@ def main() -> None:
     cli.add_argument("--expect-specification", help="expected cover identifier, e.g. 'TS 24.501'")
     cli.add_argument("--expect-version", help="expected cover version, e.g. '18.14.0'")
     cli.add_argument("--expect-release", type=int, help="expected cover release, e.g. 18")
-    args = cli.parse_args()
+    args = cli.parse_args(argv)
 
     try:
         sections = parse_document(args.document)
@@ -72,6 +76,16 @@ def main() -> None:
             f"Chunk characters: min {min(sizes):,}, median {median(sizes):,.0f}, "
             f"mean {mean(sizes):,.1f}, max {max(sizes):,}; above target: {over:,}"
         )
+
+
+def main() -> None:
+    argv = sys.argv[1:]
+    if argv and argv[0] in {"index", "search"}:
+        from src.retrieval.cli import run
+
+        run(argv[0], argv[1:])
+    else:
+        _ingest(argv)
 
 
 if __name__ == "__main__":
