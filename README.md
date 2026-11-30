@@ -1,7 +1,8 @@
 # 5G-RAG
 
-Phase 1 ingests official 3GPP Word specifications into structured sections and searchable text chunks.
-The current corpus is **3GPP TS 24.501 V18.14.0 (Release 18)**, the 5G NAS protocol specification.
+Phase 1 ingests official 3GPP Word specifications into structured sections and chunks.
+Phase 2 embeds those chunks and searches them with local Qdrant. The corpus uses two Release 18
+editions, **TS 23.501 V18.12.0** for 5G architecture and **TS 24.501 V18.14.0** for the NAS protocol.
 
 ## Install and run
 
@@ -9,6 +10,8 @@ From the repository root, use [uv](https://docs.astral.sh/uv/) with the pinned P
 
 ```bash
 uv sync --locked
+uv run --locked main.py data/raw/23501-ic0.docx \
+  --expect-specification 'TS 23.501' --expect-version 18.12.0 --expect-release 18
 uv run --locked main.py data/raw/24501-ie0.docx \
   --expect-specification 'TS 24.501' --expect-version 18.14.0 --expect-release 18
 ```
@@ -19,9 +22,37 @@ edition before anything is exported. The CLI takes one file per invocation. To a
 specification later, pass its DOCX and expected edition to the same command. Output names include
 the edition, so exports from separate specifications can coexist.
 
-The default output directory is `data/processed/`. Use `--output-dir` to change it. The two UTF-8
-JSON arrays for the NAS document are `ts-24.501-r18-v18.14.0-sections.json` and
-`ts-24.501-r18-v18.14.0-chunks.json`. The raw documents and generated exports are ignored by Git.
+The default output directory is `data/processed/`. Use `--output-dir` to change it. Each run writes a
+`*-sections.json` file and a `*-chunks.json` file. The raw documents and exports are ignored by Git.
+
+## Index and search with Docker
+
+```bash
+cp .env.example .env  # Optional. The CLI uses the example values by default.
+docker compose up -d qdrant
+curl --fail http://127.0.0.1:6333/readyz
+uv run --locked main.py index --batch-size 8
+uv run --locked main.py search 'What does the AMF do in the 5G core?' --top-k 5
+uv run --locked main.py search 'Which information elements are in REGISTRATION REQUEST?' \
+  --top-k 5 --specification 'TS 24.501'
+```
+
+`QDRANT_URL` and `QDRANT_COLLECTION` in the environment override `.env`. Compose exposes the REST
+API on localhost and stores the collection in a named volume that persists across restarts.
+`index` uses every `*-chunks.json` in `data/processed/` by default. Pass explicit files to select the
+inputs for a run. The command reports elapsed time, counts by edition, and how many points it
+embedded, updated, or skipped.
+
+The first retrieval command downloads BAAI/bge-m3 to the Hugging Face cache. Indexing and search
+run the same model locally with automatic CPU or GPU selection. The index uses normalized dense
+embeddings of the section title and chunk text. Search returns ranked JSON with cosine scores,
+original chunk text, and source metadata. The optional specification filter matches the identifier
+exactly. With no filter, search covers the whole collection.
+
+Point IDs are stable across reruns, and unchanged embedding inputs reuse their stored vectors.
+Indexing retains points absent from a new export. A collection with an incompatible vector
+configuration produces an error. On limited hardware, use a smaller `--batch-size` to reduce peak
+memory. The CLI reports an error if a text exceeds the model's token limit.
 
 ## Extraction and chunking
 
@@ -54,13 +85,14 @@ uv run --locked ruff format --check .
 ```
 
 The tests generate small Word XML fixtures for heading hierarchy, metadata validation, contents
-exclusion, native and nested tables, chunk boundaries, overlap, IDs, and CLI exports.
+exclusion, native and nested tables, chunk boundaries, overlap, IDs, and CLI exports. Retrieval
+unit tests mock the model and Qdrant.
 
 The supplied TS 24.501 V18.14.0 source has SHA-256
 `69fea453ed28e30d987140639ce698ee6acd90832ae1f9b8095d51727ee366d3`. The exported headings,
 paragraphs, and 542 body tables with 10 nested tables were compared with the source Word XML.
-With the default settings, the corpus contains 1,373 sections and 3,987 chunks. Fourteen chunks
-exceed the 1,800-character target. The source uses the clause number `8.2.6.35` twice. Both
+With the default settings, this edition contains 1,373 sections and 3,987 chunks. Fourteen of those
+chunks exceed the 1,800-character target. The source uses the clause number `8.2.6.35` twice. Both
 occurrences are preserved and have distinct chunk IDs.
 
 ## Parsing limits

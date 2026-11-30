@@ -72,7 +72,7 @@ def run(command: str, argv: list[str]) -> None:
         with closing(QdrantClient(url=url, timeout=30)) as client:
             client.get_collections()
             model = get_model()
-            dimension = model.get_sentence_embedding_dimension()
+            dimension = model.get_embedding_dimension()
             if dimension is None or dimension < 1:
                 raise ValueError("The embedding model did not report a vector dimension.")
             store = VectorStore(client, collection, dimension)
@@ -87,7 +87,8 @@ def run(command: str, argv: list[str]) -> None:
                     total = store.count(specification, release, version)
                     print(
                         f"{label} · {total:,} indexed · {stats.embedded:,} embedded · "
-                        f"{stats.metadata_updated:,} metadata updates · {stats.unchanged:,} unchanged "
+                        f"{stats.metadata_updated:,} metadata updates · "
+                        f"{stats.unchanged:,} unchanged "
                         f"· {perf_counter() - spec_start:.1f}s"
                     )
                 print(f"Total command time: {perf_counter() - start:.1f}s")

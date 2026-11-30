@@ -1,14 +1,15 @@
 [project]
 name = "5g-rag"
 version = "0.1.0"
-description = "Structural ingestion and dense retrieval for 3GPP 5G specifications"
+description = "Structural ingestion and hybrid retrieval for 3GPP 5G specifications"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "pydantic>=2.10,<3",
     "python-dotenv>=1.1,<2",
     "qdrant-client>=1.20,<1.21",
-    "sentence-transformers>=5.1,<6",
+    "rank-bm25==0.2.2",
+    "sentence-transformers>=5.7,<6",
     "torch>=2.6,<3",
 ]
 
