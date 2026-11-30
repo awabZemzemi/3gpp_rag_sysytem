@@ -25,7 +25,7 @@ def _write_json(path: Path, records: Iterable[BaseModel]) -> None:
 def _ingest(argv: list[str]) -> None:
     cli = argparse.ArgumentParser(
         description="Ingest a 3GPP Word specification into JSON.",
-        epilog="Use index --help, search --help or route --help for retrieval commands.",
+        epilog="Use index --help, search --help, route --help or ask --help for RAG commands.",
     )
     cli.add_argument("document", type=Path, help="path to the 3GPP .docx file")
     cli.add_argument("--output-dir", type=Path, default=Path("data/processed"))
@@ -80,7 +80,7 @@ def _ingest(argv: list[str]) -> None:
 
 def main() -> None:
     argv = sys.argv[1:]
-    if argv and argv[0] in {"index", "search", "route"}:
+    if argv and argv[0] in {"index", "search", "route", "ask"}:
         from src.retrieval.cli import run
 
         run(argv[0], argv[1:])

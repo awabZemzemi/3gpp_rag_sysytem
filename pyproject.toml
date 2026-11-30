@@ -1,10 +1,11 @@
 [project]
 name = "5g-rag"
 version = "0.1.0"
-description = "Structural ingestion and hybrid retrieval for 3GPP 5G specifications"
+description = "Grounded retrieval and answering for 3GPP 5G specifications"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi>=0.121,<1",
     "groq>=1.7,<2",
     "numpy>=1.26,<3",
     "pydantic>=2.10,<3",
@@ -12,11 +13,13 @@ dependencies = [
     "qdrant-client>=1.20,<1.21",
     "rank-bm25==0.2.2",
     "sentence-transformers>=5.7,<6",
+    "tiktoken>=0.12,<1",
     "torch>=2.6,<3",
+    "uvicorn>=0.38,<1",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+dev = ["httpx>=0.28,<1", "pytest>=8,<10", "ruff>=0.9,<1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

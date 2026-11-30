@@ -3,6 +3,7 @@
 import logging
 import os
 from argparse import Namespace
+from collections.abc import Awaitable, Callable
 from contextlib import closing
 from pathlib import Path
 from typing import Literal, Self
@@ -11,7 +12,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
@@ -35,16 +36,6 @@ logger = logging.getLogger(__name__)
 
 load_dotenv(Path(".env"), override=False)
 app = FastAPI(title="5G Spec Assistant API", version="0.1.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        origin.strip()
-        for origin in os.getenv("FRONTEND_ORIGINS", DEFAULT_ORIGINS).split(",")
-        if origin.strip()
-    ],
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
-)
 
 
 class SearchRequest(BaseModel):
@@ -209,9 +200,26 @@ async def groq_unconfigured(_request: Request, _exc: Exception) -> JSONResponse:
     return _error(503, "groq_unconfigured", "Configure Groq in the backend environment.")
 
 
-@app.exception_handler(Exception)
-async def processing_error(_request: Request, exc: Exception) -> JSONResponse:
-    logger.error("RAG request failed (%s)", type(exc).__name__)
-    return _error(
-        500, "pipeline_error", "The backend could not process the request. Check its logs."
-    )
+@app.middleware("http")
+async def safe_errors(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    try:
+        return await call_next(request)
+    except Exception as exc:
+        logger.error("RAG request failed (%s)", type(exc).__name__)
+        return _error(
+            500, "pipeline_error", "The backend could not process the request. Check its logs."
+        )
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv("FRONTEND_ORIGINS", DEFAULT_ORIGINS).split(",")
+        if origin.strip()
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)

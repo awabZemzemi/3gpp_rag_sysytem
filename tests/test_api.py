@@ -189,3 +189,14 @@ def test_chat_preserves_rate_limit_fallback(monkeypatch):
     assert response.status_code == 200
     assert response.json()["fallback_reason"] == "rate_limited"
     assert response.json()["citations"] == []
+
+
+def test_unexpected_errors_still_return_safe_json_with_cors(monkeypatch):
+    monkeypatch.setattr(cli, "ask_question", Mock(side_effect=RuntimeError("private traceback")))
+    response = client.post(
+        "/api/chat", json={"question": "AMF?"}, headers={"Origin": "http://localhost:5173"}
+    )
+    assert response.status_code == 500
+    assert response.json()["code"] == "pipeline_error"
+    assert "private" not in response.text
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
