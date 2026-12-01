@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "1.0",
+  "status": "frozen",
+  "language": "en",
+  "corpus": [
+    {
+      "specification_id": "TS 23.501",
+      "release": 18,
+      "version": "18.12.0",
+      "processed_chunks": "data/processed/ts-23.501-r18-v18.12.0-chunks.json",
+      "processed_chunks_sha256": "3e2b66e79baf3a87de8a0314e3376869367341e162b45f2d32f62e2012c63150"
+    },
+    {
+      "specification_id": "TS 24.501",
+      "release": 18,
+      "version": "18.14.0",
+      "processed_chunks": "data/processed/ts-24.501-r18-v18.14.0-chunks.json",
+      "processed_chunks_sha256": "8900d988d129e305056da95a8a8d21c3d6e37e55be1b3023bc31cf5af7c8d561"
+    }
+  ],
+  "category_counts": {
+    "ts_23_501": 10,
+    "ts_24_501": 10,
+    "transversal": 10,
+    "out_of_corpus": 3
+  },
+  "source_draft_sha256": "b9949fc51b97286a82002061c17c99627b6789ebf7a61375afec3b52f5328067",
+  "questions": [
+    {
+      "id": "A01",
+      "category": "ts_23_501",
+      "question_type": "exact_lookup",
+      "question": "Which 5G reference points connect the SMF to the UPF and the UPF to a data network?"
+    },
+    {
+      "id": "A02",
+      "category": "ts_23_501",
+      "question_type": "procedural",
+      "question": "When an external DHCP server assigns the UE’s address, which 5G core function acts as the DHCP server toward the UE and as the DHCP client toward the external server?"
+    },
+    {
+      "id": "A03",
+      "category": "ts_23_501",
+      "question_type": "conceptual",
+      "question": "What role can the UPF play during intra- or inter-RAT mobility, and how does it connect a PDU session to a data network?"
+    },
+    {
+      "id": "A04",
+      "category": "ts_23_501",
+      "question_type": "conceptual",
+      "question": "How does the Network Repository Function respond to an NF Discovery Request from an NF instance or an SCP?"
+    },
+    {
+      "id": "A05",
+      "category": "ts_23_501",
+      "question_type": "conceptual",
+      "question": "What are the two 5GS Registration Management states, and what do they represent?"
+    },
+    {
+      "id": "A06",
+      "category": "ts_23_501",
+      "question_type": "procedural",
+      "question": "If the UE receives a Non-Allowed Area from the network, how does the Service Area Restriction rule treat a tracking area outside that list?"
+    },
+    {
+      "id": "A07",
+      "category": "ts_23_501",
+      "question_type": "exact_lookup",
+      "question": "Which five PDU session types are defined in the 5G system architecture?"
+    },
+    {
+      "id": "A08",
+      "category": "ts_23_501",
+      "question_type": "conceptual",
+      "question": "What does the Packet Delay Budget bound, and between which two endpoints is it defined?"
+    },
+    {
+      "id": "A09",
+      "category": "ts_23_501",
+      "question_type": "conceptual",
+      "question": "What are the components of an S-NSSAI, and what is the optional component used for?"
+    },
+    {
+      "id": "A10",
+      "category": "ts_23_501",
+      "question_type": "conceptual",
+      "question": "Which functions receive policy rules from the PCF, and where does the PCF access subscription information for policy decisions?"
+    },
+    {
+      "id": "B01",
+      "category": "ts_24_501",
+      "question_type": "exact_lookup",
+      "question": "Under ordinary conditions, how long does UE timer T3510 run, what starts it, and which replies stop it?"
+    },
+    {
+      "id": "B02",
+      "category": "ts_24_501",
+      "question_type": "exact_lookup",
+      "question": "What does 5GSM cause #70 mean, and when is it used?"
+    },
+    {
+      "id": "B03",
+      "category": "ts_24_501",
+      "question_type": "exact_lookup",
+      "question": "Where is the extended protocol discriminator (EPD) in a 5GS NAS message, and how is it set in the header of a security-protected 5GS NAS message?"
+    },
+    {
+      "id": "B04",
+      "category": "ts_24_501",
+      "question_type": "exact_lookup",
+      "question": "Who sends PDU SESSION RELEASE COMMAND, and which mandatory information element gives the cause?"
+    },
+    {
+      "id": "B05",
+      "category": "ts_24_501",
+      "question_type": "procedural",
+      "question": "During UE-initiated deregistration, when does the AMF send DEREGISTRATION ACCEPT, and which deregistration timer does the UE stop on receipt?"
+    },
+    {
+      "id": "B06",
+      "category": "ts_24_501",
+      "question_type": "procedural",
+      "question": "When the UE reports a synchronization failure during 5G AKA, which NAS message, 5GMM cause, and token does it send?"
+    },
+    {
+      "id": "B07",
+      "category": "ts_24_501",
+      "question_type": "procedural",
+      "question": "How does the UE acknowledge a CONFIGURATION UPDATE COMMAND when the network requests acknowledgement?"
+    },
+    {
+      "id": "B08",
+      "category": "ts_24_501",
+      "question_type": "exact_lookup",
+      "question": "What value in bits 3 through 1 of the 5GS registration type field indicates periodic registration updating?"
+    },
+    {
+      "id": "B09",
+      "category": "ts_24_501",
+      "question_type": "procedural",
+      "question": "Which 5GSM procedure lets a UE request specific QoS handling and segregation of service data flows for an established PDU session?"
+    },
+    {
+      "id": "B10",
+      "category": "ts_24_501",
+      "question_type": "conceptual",
+      "question": "What does the 5GSM STATUS message report, and which entities can send it?"
+    },
+    {
+      "id": "C01",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "Which UE-side and RAN-side control-plane interfaces does the AMF terminate, and which NAS message does a UE send to begin initial registration for 5GS services? Which two timers does the UE stop if they are running when it sends that message?"
+    },
+    {
+      "id": "C02",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "Which NAS protections and security anchor functionality does the architecture assign to the AMF, and which mandatory SECURITY MODE COMMAND field carries the chosen algorithms?"
+    },
+    {
+      "id": "C03",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "What coverage must the serving AMF ensure for the Allowed NSSAI across the assigned Registration Area, and which optional field and IEI in REGISTRATION ACCEPT carry that information?"
+    },
+    {
+      "id": "C04",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "When a UE provides a DNN for PDU session establishment, which core function is informed whether the DNN matched an explicitly subscribed entry or a wildcard, and which optional UL NAS TRANSPORT IE and IEI carry the UE-provided name?"
+    },
+    {
+      "id": "C05",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "In the NAS QoS rule layout, which octet contains Segregation and the QoS flow identifier (QFI), and how is traffic with the same QFI handled within a PDU session?"
+    },
+    {
+      "id": "C06",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "When an ATSSS multi-access PDU session uses 3GPP and non-3GPP access simultaneously, how many independent N3/N9 tunnels does the architecture describe and between which endpoints? What value in Request type bits 3 through 1 does the UE use in UL NAS TRANSPORT to request that session?"
+    },
+    {
+      "id": "C07",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "Before an RM-REGISTERED UE in CM-IDLE responds to paging, what access-network signaling and user-plane connections are absent besides N1, and which temporary identity must appear in its NAS SERVICE REQUEST?"
+    },
+    {
+      "id": "C08",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "What subscriber identifier does SUCI conceal, which core function supports de-concealing it, and what does the UE send when the AMF requests SUCI and timer T3519 is not running?"
+    },
+    {
+      "id": "C09",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "May the AMF create the UE’s Registration Area based on LADN availability, and which optional IE and IEI in CONFIGURATION UPDATE COMMAND convey LADN information to the UE?"
+    },
+    {
+      "id": "C10",
+      "category": "transversal",
+      "question_type": "transversal",
+      "question": "In this release, which PDU session types can use SSC mode 3, and how does an anchor change preserve connectivity to the same data network? What is the defined NAS code for SSC mode 3 in bits 3 through 1?"
+    },
+    {
+      "id": "D01",
+      "category": "out_of_corpus",
+      "question_type": "unanswerable",
+      "question": "What was the measured 95th-percentile initial registration latency in my lab’s 5G standalone test run on 18 November 2026?"
+    },
+    {
+      "id": "D02",
+      "category": "out_of_corpus",
+      "question_type": "unanswerable",
+      "question": "What Docker image digest was deployed for the SMF in my lab’s last rollout?"
+    },
+    {
+      "id": "D03",
+      "category": "out_of_corpus",
+      "question_type": "unanswerable",
+      "question": "What ASN.1 information element set does TS 38.413 define for the NGAP Initial UE Message?"
+    }
+  ]
+}

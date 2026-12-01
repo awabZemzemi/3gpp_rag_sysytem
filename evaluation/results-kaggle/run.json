@@ -1,0 +1,441 @@
+{
+  "started_at": "2026-12-01T01:09:52.226039+00:00",
+  "fingerprints": {
+    "questions_sha256": "eb337baf89d0566f504e7b45fe7a1b495eb55dbeaa5da63a428b34bbf3be6d88",
+    "ground_truth_sha256": "e4eab10cea5af4e51cdf0106e4e2c748c8407319ce03d1da4a3eddc68102f08f"
+  },
+  "configuration": {
+    "benchmark_version": "1.0",
+    "candidate_k": 20,
+    "retrieval_top_k": 10,
+    "generation_top_k": 5,
+    "rrf_constant": 60,
+    "groq_model": "openai/gpt-oss-120b",
+    "routing_min_confidence": 0.75,
+    "routing_temperature": 0,
+    "routing_max_completion_tokens": 384,
+    "generation_temperature": 0,
+    "generation": {
+      "context_tokens": 2400,
+      "max_generation_tokens": 512
+    },
+    "reranker": {
+      "model_name": "BAAI/bge-reranker-v2-m3",
+      "max_length": 1024,
+      "batch_size": 4
+    },
+    "embedding": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181:title-text-v1"
+  },
+  "sessions": [
+    {
+      "started_at": "2026-12-01T01:09:52.229442+00:00",
+      "stage": "baseline",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 438.77050199989753,
+        "bm25_load_and_check_ms": 2423.8578180011245
+      },
+      "selected_question_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "finished_at": "2026-12-01T01:10:48.343892+00:00"
+    },
+    {
+      "started_at": "2026-12-01T01:11:05.986113+00:00",
+      "stage": "routing",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        }
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 437.97828999959165,
+        "bm25_load_and_check_ms": 2372.9428330007067,
+        "groq_active_model": "openai/gpt-oss-120b"
+      },
+      "selected_question_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "finished_at": "2026-12-01T01:12:18.037976+00:00"
+    },
+    {
+      "started_at": "2026-12-01T01:12:52.689590+00:00",
+      "stage": "all",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 434.0994579997641,
+        "bm25_load_and_check_ms": 2275.6191579992446,
+        "groq_active_model": "openai/gpt-oss-120b"
+      },
+      "selected_question_ids": [
+        "C05",
+        "D03"
+      ],
+      "finished_at": "2026-12-01T01:17:07.939312+00:00"
+    },
+    {
+      "started_at": "2026-12-01T01:17:22.250460+00:00",
+      "stage": "generation",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 878.4847340011765,
+        "bm25_load_and_check_ms": 4590.441196000029,
+        "groq_active_model": "openai/gpt-oss-120b"
+      },
+      "selected_question_ids": [
+        "D03"
+      ],
+      "finished_at": "2026-12-01T01:18:38.427653+00:00"
+    },
+    {
+      "started_at": "2026-12-01T01:18:46.845051+00:00",
+      "stage": "routing-retrieval",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 550.2389579996816,
+        "bm25_load_and_check_ms": 2337.0699689985486
+      },
+      "selected_question_ids": [
+        "C05"
+      ],
+      "finished_at": "2026-12-01T01:20:06.615074+00:00"
+    },
+    {
+      "started_at": "2026-12-01T01:20:16.446161+00:00",
+      "stage": "generation",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 476.11985499861476,
+        "bm25_load_and_check_ms": 2302.414242998566,
+        "groq_active_model": "openai/gpt-oss-120b"
+      },
+      "selected_question_ids": [
+        "D01",
+        "D02"
+      ],
+      "finished_at": "2026-12-01T01:22:48.212806+00:00"
+    },
+    {
+      "started_at": "2026-12-01T01:26:28.338826+00:00",
+      "stage": "generation",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 543.1770479990519,
+        "bm25_load_and_check_ms": 2381.140879000668,
+        "groq_active_model": "openai/gpt-oss-120b"
+      },
+      "selected_question_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "finished_at": "2026-12-01T01:48:38.727786+00:00"
+    },
+    {
+      "started_at": "2026-12-01T02:04:41.808528+00:00",
+      "stage": "routing-retrieval",
+      "hardware": {
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+        "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+        "logical_cpus": 12,
+        "cuda_available": false,
+        "torch_threads": 6,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "sentence-transformers": "5.7.0",
+          "groq": "1.7.0",
+          "qdrant-client": "1.20.0",
+          "rank-bm25": "0.2.2"
+        },
+        "embedding_device": "cpu"
+      },
+      "preflight": {
+        "qdrant_collection": "3gpp_5g_chunks",
+        "qdrant_points": 6020,
+        "qdrant_status": "green",
+        "bm25_accessible": true,
+        "qdrant_preflight_ms": 511.8074609999894,
+        "bm25_load_and_check_ms": 2463.7518349991296
+      },
+      "selected_question_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "finished_at": "2026-12-01T02:25:13.688609+00:00"
+    }
+  ],
+  "kaggle_reranking": {
+    "imported_at": "2026-12-01T01:59:54.698777+00:00",
+    "source_checkpoint": "evaluation/results",
+    "output_checkpoint": "evaluation/results-kaggle",
+    "input_sha256": "14c94ca4b65a287ef3783fc5ae0cfadd339618ac5b37a70ef80741f6ffb26a53",
+    "score_file_sha256": "c5db5f60dad0e0171b807c05f7765aa17a0c52eec625088195ea91865810cfc4",
+    "unique_pairs": 1016,
+    "reranker": {
+      "model_name": "BAAI/bge-reranker-v2-m3",
+      "max_length": 1024,
+      "batch_size": 4,
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "dtype": "float32"
+    },
+    "runtime": {
+      "device": "cuda:0",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "sentence-transformers": "5.7.0",
+        "transformers": "5.24.1",
+        "tokenizers": "0.23.3"
+      },
+      "model_load_seconds": 17.776275775000045,
+      "scoring_seconds": 97.45290633000002
+    }
+  }
+}

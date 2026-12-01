@@ -29,6 +29,9 @@ def _reply(content):
         ("What is the role of the UPF?", "TS_23_501", "TS 23.501"),
         ("What are the NAS REGISTRATION REQUEST information elements?", "TS_24_501", "TS 24.501"),
         ("How does the AMF's role relate to NAS registration signaling?", "BOTH", None),
+        ("Quel est le rôle de l'UPF ?", "TS_23_501", "TS 23.501"),
+        ("Quand le temporisateur T3510 expire-t-il ?", "TS_24_501", "TS 24.501"),
+        ("Quel est le lien entre le rôle de l'AMF et la signalisation NAS ?", "BOTH", None),
         ("What happens next?", "BOTH", None),
     ],
 )
@@ -48,6 +51,7 @@ def test_mocked_classifier_routes_original_question(groq_create, question, expec
     groq_create.assert_called_once()
     request = groq_create.call_args.kwargs
     assert request["model"] == "openai/gpt-oss-120b"
+    assert "English or French" in request["messages"][0]["content"]
     assert request["messages"][-1] == {"role": "user", "content": question}
     assert request["response_format"] == {"type": "json_object"}
     assert request["temperature"] == 0 and request["max_completion_tokens"] <= 384

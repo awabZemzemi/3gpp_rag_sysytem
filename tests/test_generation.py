@@ -9,6 +9,7 @@ from groq import APIStatusError, APITimeoutError
 
 from src.generation import answer, context
 from src.retrieval import cli
+from src.retrieval import reranker as cross_encoder
 from src.retrieval.router import RoutingDecision
 
 
@@ -53,6 +54,38 @@ def _reply(text: str, insufficient: bool = False):
             )
         ]
     )
+
+
+def test_french_question_uses_english_evidence_and_original_citations(monkeypatch, groq_create):
+    question = "Comment fonctionne le temporisateur T3510 ?"
+    hit = _hit("timer", "T3510 | 15 s", "TS 24.501")
+    model = Mock()
+    model.predict.return_value = [0.9]
+    monkeypatch.setattr(cross_encoder, "_load_model", lambda *_: model)
+    ranked = cross_encoder.rerank(question, [hit], 1, cross_encoder.RerankConfig())
+    assert model.predict.call_args.args[0] == [(question, "Timers\n\nT3510 | 15 s")]
+    evidence = context.build_context(question, ranked, 2400)
+    groq_create.return_value = _reply("Timer T3510 runs for 15 seconds [S1].")
+    result = answer.generate_answer(evidence, 512)
+    messages = groq_create.call_args.kwargs["messages"]
+    assert "Always write the answer in English" in messages[0]["content"]
+    assert json.loads(messages[1]["content"])["question"] == question
+    assert result.answer == "Timer T3510 runs for 15 seconds [S1]."
+    assert [
+        (r.source_id, r.specification_id, r.section_number, r.chunk_id) for r in result.citations
+    ] == [("S1", "TS 24.501", "10.2", "timer")]
+
+
+def test_french_question_exact_refusal_and_french_output_guard(groq_create):
+    evidence = context.build_context("Quel est le rôle de l'AMF ?", [_hit("a", "AMF")], 2400)
+    groq_create.return_value = _reply("", insufficient=True)
+    result = answer.generate_answer(evidence, 512)
+    assert result.answer == "I could not find this information in the documents"
+    assert result.citations == []
+    groq_create.return_value = _reply("Le rôle de l'AMF est décrit dans la section [S1].")
+    result = answer.generate_answer(evidence, 512)
+    assert result.answer == answer.UNAVAILABLE
+    assert result.citations == []
 
 
 def test_context_keeps_rank_and_metadata_skipping_duplicate_or_oversized_passages():
@@ -127,16 +160,28 @@ def test_invalid_or_missing_citations_suppress_generated_text(groq_create, text,
     assert result.answer == answer.UNAVAILABLE and result.citations == []
 
 
-def test_insufficient_and_partial_evidence(groq_create):
+def test_partial_evidence_keeps_supported_answer(groq_create):
     evidence = context.build_context("Question?", [_hit("a", "AMF")], 1000)
     groq_create.return_value = _reply("The AMF handles NAS signalling [S1].", insufficient=True)
     partial = answer.generate_answer(evidence, 512)
-    assert partial.insufficient_evidence and answer.INSUFFICIENT in partial.answer
+    assert partial.insufficient_evidence
+    assert partial.answer == (
+        "The AMF handles NAS signalling [S1].\n\n"
+        "The retrieved 3GPP evidence is insufficient to answer this question fully."
+    )
     assert len(partial.citations) == 1 and partial.citations[0].chunk_id == "a"
-    groq_create.return_value = _reply("", insufficient=True)
-    none = answer.generate_answer(evidence, 512)
-    assert none.answer == answer.INSUFFICIENT and none.insufficient_evidence
-    assert none.citations == [] and not none.fallback_used
+
+
+@pytest.mark.parametrize(("has_context", "draft_text"), [(False, ""), (True, ""), (True, "[S7]")])
+def test_full_abstention_returns_exact_benchmark_refusal(groq_create, has_context, draft_text):
+    hits = [_hit("a", "AMF")] if has_context else []
+    evidence = context.build_context("Question?", hits, 1000)
+    groq_create.return_value = _reply(draft_text, insufficient=True)
+    result = answer.generate_answer(evidence, 512)
+    assert result.answer == "I could not find this information in the documents"
+    assert result.insufficient_evidence and result.citations == []
+    assert result.fallback_used == bool(draft_text)
+    assert groq_create.call_count == int(has_context)
 
 
 def test_empty_context_skips_generation(monkeypatch):

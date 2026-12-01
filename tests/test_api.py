@@ -51,12 +51,13 @@ def test_health_lists_services_and_cors_without_secrets(monkeypatch, tmp_path):
 
 
 def test_chat_defaults_and_citations_return_exact_passage(monkeypatch):
+    question = " What is T3510? "
     passage = Passage.model_validate(HIT | {"source_id": "S1"})
     decision = RoutingDecision(
         route="TS_24_501", rationale="NAS timer", confidence=1, latency_ms=30
     )
     answer = {
-        "question": "What is T3510?",
+        "question": question,
         "answer": "T3510 runs for 15 seconds [S1].",
         "routing": decision.model_dump() | {"source": "groq"},
         "specification_filter": "TS 24.501",
@@ -70,11 +71,11 @@ def test_chat_defaults_and_citations_return_exact_passage(monkeypatch):
     pipeline = Mock(return_value=(answer, [HIT], EvidenceContext("payload", {"S1": passage}, 250)))
     monkeypatch.setattr(cli, "ask_question", pipeline)
 
-    response = client.post("/api/chat", json={"question": " What is T3510? "})
+    response = client.post("/api/chat", json={"question": question})
     assert response.status_code == 200
     args = pipeline.call_args.args[0]
     assert (args.question, args.mode, args.route, args.rerank, args.specification) == (
-        "What is T3510?",
+        question,
         "hybrid",
         True,
         True,

@@ -54,6 +54,17 @@ async function submit(user: ReturnType<typeof userEvent.setup>, question: string
 }
 
 describe('5G Spec Assistant', () => {
+  it('shows language guidance and sends the original French question', async () => {
+    const user = userEvent.setup()
+    const question = ' Quel est le rôle de l’AMF ? '
+    render(<App />)
+    expect(screen.getByRole('textbox', { name: 'Ask a 5G question' })).toHaveAccessibleDescription(
+      /Ask your question in English or French\. Answers are generated in English\./,
+    )
+    await submit(user, question)
+    await waitFor(() => expect(post).toHaveBeenCalledWith(expect.objectContaining({ question })))
+  })
+
   it('uses normal defaults and hides advanced controls until enabled', async () => {
     const user = userEvent.setup()
     render(<App />)

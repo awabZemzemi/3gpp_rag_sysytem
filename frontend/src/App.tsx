@@ -95,9 +95,8 @@ export default function App() {
     }
   }
 
-  function send(raw: string) {
-    const question = raw.trim()
-    if (!question || question.length > 2000 || running.current || configError) return false
+  function send(question: string) {
+    if (!question.trim() || question.length > 2000 || running.current || configError) return false
     const turn = { id: crypto.randomUUID(), question, options: chatOptions(currentSettings) }
     const id = active?.id ?? crypto.randomUUID()
     setWorkspace((state) => {

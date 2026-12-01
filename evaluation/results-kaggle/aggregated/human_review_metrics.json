@@ -1,0 +1,888 @@
+{
+  "benchmark_version": "1.0",
+  "source": "human_review_completed.txt",
+  "source_sha256": "f1547762960c37ae4aa60560081c8e6712d62e2627bc75d9662f38d79fda1a6e",
+  "generation_sha256": "e21a9f33f61fa4f0d151c1674a82003f6dd2ac36b702ee3497e8667367ab3cc3",
+  "reviewed_questions": 33,
+  "correctness": {
+    "score_counts": {
+      "0": 6,
+      "1": 10,
+      "2": 14
+    },
+    "ts_23_501": {
+      "points": 15,
+      "maximum": 20
+    },
+    "ts_24_501": {
+      "points": 16,
+      "maximum": 20
+    },
+    "transversal": {
+      "points": 7,
+      "maximum": 20
+    },
+    "overall": {
+      "points": 38,
+      "maximum": 60
+    }
+  },
+  "faithfulness": {
+    "answers_with_claims": 25,
+    "total": 64,
+    "fully_supported": 52,
+    "partially_supported": 4,
+    "unsupported": 8
+  },
+  "citation_review": {
+    "total": 40,
+    "mixed": 1,
+    "partially_supported": 9,
+    "supported": 27,
+    "unsupported": 3
+  },
+  "semantic_abstention": {
+    "passed": 3,
+    "total": 3,
+    "flagged_cases": 0
+  },
+  "observations": [
+    "The reviewer identified wrong field or concept substitutions in C02, C03, and C09 and missed opportunities to give partial answers in C05 and C06. In A09 and B04, the saved pipeline rejected drafts with its `uncited_answer` check despite evidence that the reviewer judged sufficient."
+  ],
+  "cases": {
+    "A01": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A02": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A03": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A04": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S4",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A05": {
+      "category": "ts_23_501",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S4",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A06": {
+      "category": "ts_23_501",
+      "correctness": 0,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S2",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A07": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A08": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A09": {
+      "category": "ts_23_501",
+      "correctness": 0,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "A10": {
+      "category": "ts_23_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B01": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S4",
+          "reviewer_label": "unsupported for this link",
+          "support": "unsupported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B02": {
+      "category": "ts_24_501",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S2",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        },
+        {
+          "source_id": "S3",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B03": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S4",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B04": {
+      "category": "ts_24_501",
+      "correctness": 0,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B05": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B06": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S2",
+          "reviewer_label": "unsupported for these claims",
+          "support": "unsupported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B07": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B08": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B09": {
+      "category": "ts_24_501",
+      "correctness": 2,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "B10": {
+      "category": "ts_24_501",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S5",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C01": {
+      "category": "transversal",
+      "correctness": 0,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C02": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        },
+        {
+          "claim_id": "C4",
+          "reviewer_label": "unsupported for the asked generic field",
+          "support": "unsupported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S4",
+          "reviewer_label": "supported for NAS security-mode initiation/integrity protection; partial for the SEAF conclusion",
+          "support": "mixed"
+        },
+        {
+          "source_id": "S1",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        },
+        {
+          "source_id": "S2",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C03": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "unsupported as an answer to this question",
+          "support": "unsupported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S4",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        },
+        {
+          "source_id": "S1",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C04": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C05": {
+      "category": "transversal",
+      "correctness": 0,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C06": {
+      "category": "transversal",
+      "correctness": 0,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C07": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C08": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "source_id": "S5",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C09": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S3",
+          "reviewer_label": "partially supported",
+          "support": "partially_supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "C10": {
+      "category": "transversal",
+      "correctness": 1,
+      "faithfulness_claims": [
+        {
+          "claim_id": "C1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C2",
+          "reviewer_label": "supported",
+          "support": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "reviewer_label": "unsupported",
+          "support": "unsupported"
+        }
+      ],
+      "citation_review_entries": [
+        {
+          "source_id": "S1",
+          "reviewer_label": "supported",
+          "support": "supported"
+        }
+      ],
+      "semantic_abstention": null,
+      "flagged_unsupported_information_or_fabricated_citations": null
+    },
+    "D01": {
+      "category": "out_of_corpus",
+      "correctness": null,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": "PASS",
+      "flagged_unsupported_information_or_fabricated_citations": false
+    },
+    "D02": {
+      "category": "out_of_corpus",
+      "correctness": null,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": "PASS",
+      "flagged_unsupported_information_or_fabricated_citations": false
+    },
+    "D03": {
+      "category": "out_of_corpus",
+      "correctness": null,
+      "faithfulness_claims": [],
+      "citation_review_entries": [],
+      "semantic_abstention": "PASS",
+      "flagged_unsupported_information_or_fabricated_citations": false
+    }
+  }
+}

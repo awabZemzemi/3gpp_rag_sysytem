@@ -19,6 +19,7 @@ from .bm25 import get_keyword_index
 from .corpus import PROCESSED_DIR, read_chunks
 from .embeddings import DEFAULT_BATCH_SIZE, get_model
 from .hybrid import DEFAULT_CANDIDATES, DEFAULT_RRF_CONSTANT, fuse
+from .query_language import is_french, translate_for_bm25
 from .reranker import DEFAULT_CANDIDATE_K, RerankConfig, rerank
 from .router import ROUTE_SPECIFICATIONS, route_question
 from .vector_store import VectorStore
@@ -73,19 +74,22 @@ def _index(files: list[Path], batch_size: int) -> None:
 def _retrieve(
     question: str, args: argparse.Namespace, limit: int, specification: str | None
 ) -> list[dict]:
+    keyword_query = question
+    if args.mode != "dense" and is_french(question):
+        keyword_query = translate_for_bm25(question) or question
     if args.mode == "bm25":
-        return get_keyword_index().search(question, limit, specification)
+        return get_keyword_index().search(keyword_query, limit, specification)
     with open_vector_store() as store:
         if args.mode == "dense":
             return store.search(question, limit, specification)
         dense = store.search(question, args.dense_candidates, specification)
-    bm25 = get_keyword_index().search(question, args.bm25_candidates, specification)
+    bm25 = get_keyword_index().search(keyword_query, args.bm25_candidates, specification)
     return fuse(dense, bm25, limit, args.rrf_constant)
 
 
 def retrieve_question(args: argparse.Namespace) -> dict:
-    question = args.question.strip()
-    if not question:
+    question = args.question
+    if not question.strip():
         raise ValueError("Question must contain text.")
     if args.rerank and args.candidate_k < args.top_k:
         raise ValueError("--candidate-k must be at least --top-k when reranking.")

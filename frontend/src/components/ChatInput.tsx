@@ -30,6 +30,6 @@ export function ChatInput({ busy, error, onSend }: {
         <Send size={18} strokeWidth={2} />
       </button>
     </form>
-    <div className="composer-caption" id={hintId}><span>Grounded in official 3GPP specifications</span><span className="composer-shortcut"><kbd>Enter</kbd> to send</span></div>
+    <div className="composer-caption" id={hintId}><span>Ask your question in English or French. Answers are generated in English.</span><span className="composer-shortcut"><kbd>Enter</kbd> to send</span></div>
   </div>
 }

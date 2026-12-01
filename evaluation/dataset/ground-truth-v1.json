@@ -1,0 +1,2941 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "1.0",
+  "status": "frozen",
+  "language": "en",
+  "corpus": [
+    {
+      "specification_id": "TS 23.501",
+      "release": 18,
+      "version": "18.12.0",
+      "processed_chunks": "data/processed/ts-23.501-r18-v18.12.0-chunks.json",
+      "processed_chunks_sha256": "3e2b66e79baf3a87de8a0314e3376869367341e162b45f2d32f62e2012c63150"
+    },
+    {
+      "specification_id": "TS 24.501",
+      "release": 18,
+      "version": "18.14.0",
+      "processed_chunks": "data/processed/ts-24.501-r18-v18.14.0-chunks.json",
+      "processed_chunks_sha256": "8900d988d129e305056da95a8a8d21c3d6e37e55be1b3023bc31cf5af7c8d561"
+    }
+  ],
+  "category_counts": {
+    "ts_23_501": 10,
+    "ts_24_501": 10,
+    "transversal": 10,
+    "out_of_corpus": 3
+  },
+  "source_draft_sha256": "b9949fc51b97286a82002061c17c99627b6789ebf7a61375afec3b52f5328067",
+  "relevance_scale": {
+    "0": "Reviewed distractor that does not support the requested answer.",
+    "1": "Reviewed contextual or partial evidence outside the primary citation set.",
+    "2": "Primary evidence supporting at least one expected answer point."
+  },
+  "grading_policy": {
+    "unjudged_chunks": "An unlisted chunk is unjudged. Alternate valid evidence may exist. Preserve unjudged status rather than assigning grade 0 automatically.",
+    "routing_accuracy": "Use only records with include_in_routing_accuracy set to true and compare expected_route.",
+    "exact_refusal": "Compare the complete answer verbatim to expected_refusal. Score this separately from semantic abstention.",
+    "semantic_abstention": "Recognize that the requested evidence is absent and make no unsupported answer claims. Score independently of exact wording. Service errors are not semantic abstentions.",
+    "citation_identity": "Resolve citations to the original chunk_id and edition. Retain the printed section number, title and occurrence for duplicate clause labels."
+  },
+  "questions": [
+    {
+      "id": "A01",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "N4 connects the SMF and UPF. N6 connects the UPF and the data network.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "4.2.7",
+          "section_title": "Reference points",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-4.2.7-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Defines the endpoints of N4 and N6.",
+          "supporting_excerpts": [
+            "N4:\tReference point between the SMF and the UPF.",
+            "N6:\tReference point between the UPF and a Data Network."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "4.2.7",
+          "section_title": "Reference points",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "4.2.7",
+          "section_title": "Reference points",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-4.2.7-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "N4 connects the SMF and UPF.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-4.2.7-s1-c0001"
+          ]
+        },
+        {
+          "point": "N6 connects the UPF and data network.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-4.2.7-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-4.2.7-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-4.2.3-s1-c0001",
+          "grade": 1,
+          "rationale": "Gives the non-roaming reference-architecture context without stating the two endpoint pairs."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.6.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Describes NRF discovery functions instead of N4 and N6."
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "The SMF acts as the DHCP server toward the UE and as the DHCP client toward the external DHCP server.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.8.2.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.8.2.2.1-s1-c0005",
+          "chunk_index": 5,
+          "evidence_role": "Specifies the SMF’s two DHCP roles under the indicated condition.",
+          "supporting_excerpts": [
+            "the SMF shall act as the DHCP server towards the UE.",
+            "When DHCP is used for external data network assigned addressing and parameter configuration, the SMF shall act as the DHCP client towards the external DHCP server."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.8.2.2.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.8.2.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.8.2.2.1-s1-c0005"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The SMF acts as the DHCP server towards the UE.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.8.2.2.1-s1-c0005"
+          ]
+        },
+        {
+          "point": "The SMF acts as the DHCP client towards the external DHCP server.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.8.2.2.1-s1-c0005"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.8.2.2.1-s1-c0005",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.2-s1-c0001",
+          "grade": 1,
+          "rationale": "Lists SMF DHCP server and client capabilities without saying which peer it serves in each role."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.8.2.2.2-s1-c0001",
+          "grade": 0,
+          "rationale": "Describes IPv6 multi-homed routing rules instead of the DHCP server and client roles."
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "When applicable, the UPF acts as an anchor point for intra- or inter-RAT mobility. It also provides the external PDU session point of interconnection to the data network.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.3",
+          "section_title": "UPF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.3-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Lists the UPF’s mobility anchor and external interconnect roles.",
+          "supporting_excerpts": [
+            "Anchor point for Intra-/Inter-RAT mobility (when applicable).",
+            "External PDU Session point of interconnect to Data Network."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.3",
+          "section_title": "UPF",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.3",
+          "section_title": "UPF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.3-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "When applicable, the UPF is an anchor point for intra- or inter-RAT mobility.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.3-s1-c0001"
+          ]
+        },
+        {
+          "point": "The UPF provides the external PDU session point of interconnection to the data network.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.3-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.3-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.8.2.9.2-s1-c0001",
+          "grade": 1,
+          "rationale": "Describes anchor and intermediate UPFs in a specific handover setting."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001",
+          "grade": 0,
+          "rationale": "Describes PCF functions rather than the UPF’s anchor and data-network interconnect roles."
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "The NRF receives the request and returns information about the discovered NF instances to the requesting NF instance or SCP.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.6.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.6.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "States who can request discovery and what the NRF returns.",
+          "supporting_excerpts": [
+            "Receive NF Discovery Request from NF instance or SCP and provides the information of the discovered NF instances (be discovered) to the NF instance or SCP."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.6.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.6.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.6.1-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The NRF receives the discovery request from the NF instance or SCP.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.6.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "The NRF returns information about the discovered NF instances to the requester.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.6.1-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.6.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.6.2-s1-c0001",
+          "grade": 1,
+          "rationale": "Lists NF profile information maintained by the NRF, which gives context for discovery results."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001",
+          "grade": 0,
+          "rationale": "Describes PCF rules and subscription access, without NRF discovery behavior."
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "RM-DEREGISTERED and RM-REGISTERED. The UE and AMF use them to reflect the UE’s registration status in the selected PLMN.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.2.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.2.2.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Names both states, their scope, and the entities using them.",
+          "supporting_excerpts": [
+            "Two RM states are used in the UE and the AMF that reflect the registration status of the UE in the selected PLMN:\n\n-\tRM-DEREGISTERED.\n\n-\tRM-REGISTERED."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.2.2.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.2.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.2.2.1-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The states are RM-DEREGISTERED and RM-REGISTERED.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.3.2.2.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "They represent the UE’s registration status in the selected PLMN and are used by the UE and AMF.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.3.2.2.1-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.2.2.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.2.2.3-s1-c0001",
+          "grade": 1,
+          "rationale": "Explains RM-REGISTERED behavior without defining the pair of RM states."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.3.2.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Names the connection-management states rather than the registration-management states."
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "For the Service Area Restriction, the UE considers any tracking area outside the received Non-Allowed Area to be allowed.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.4.1.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.4.1.1-s1-c0006",
+          "chunk_index": 6,
+          "evidence_role": "States the complement rule for a received Non-Allowed Area.",
+          "supporting_excerpts": [
+            "If the UE has received a Non-Allowed Area from the network, any TA not part of the Non-Allowed Area is considered by the UE as allowed."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.4.1.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.4.1.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.4.1.1-s1-c0006"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "For Service Area Restrictions, the UE treats a TA outside the received Non-Allowed Area as allowed.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.3.4.1.1-s1-c0006"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.4.1.1-s1-c0006",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.4.1.1-s1-c0003",
+          "grade": 1,
+          "rationale": "Defines Allowed and Non-Allowed Area treatment without giving the complement of a received list."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.4.1.1-s1-c0002",
+          "grade": 0,
+          "rationale": "Discusses RAT restrictions and Forbidden Areas, which do not establish the received Non-Allowed Area complement rule."
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "IPv4, IPv6, IPv4v6, Ethernet, and Unstructured.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.1",
+          "section_title": "Overview",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.1-s1-c0003",
+          "chunk_index": 3,
+          "evidence_role": "Lists the five PDU session types in the architecture overview.",
+          "supporting_excerpts": [
+            "The following PDU Session types are defined: IPv4, IPv6, IPv4v6, Ethernet, Unstructured."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.1",
+          "section_title": "Overview",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.1",
+          "section_title": "Overview",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.1-s1-c0003"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The five types are IPv4, IPv6, IPv4v6, Ethernet, and Unstructured.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.6.1-s1-c0003"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.1-s1-c0003",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.11-s1-c0001",
+          "grade": 1,
+          "rationale": "Explains the NAS PDU session type field without enumerating the architectural types."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004",
+          "grade": 0,
+          "rationale": "Encodes SSC modes, a separate property of PDU sessions."
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "It bounds the time a packet may be delayed between the UE and the N6 termination point at the UPF.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.7.3.4",
+          "section_title": "Packet Delay Budget",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.3.4-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Defines the delay bound and its endpoints.",
+          "supporting_excerpts": [
+            "The Packet Delay Budget (PDB) defines an upper bound for the time that a packet may be delayed between the UE and the N6 termination point at the UPF."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.7.3.4",
+          "section_title": "Packet Delay Budget",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.7.3.4",
+          "section_title": "Packet Delay Budget",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.3.4-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The Packet Delay Budget bounds packet delay.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.7.3.4-s1-c0001"
+          ]
+        },
+        {
+          "point": "The endpoints are the UE and the N6 termination point at the UPF.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.7.3.4-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.3.4-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.3.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Lists the Packet Delay Budget as a 5G QoS characteristic without its defining endpoints."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.3.5-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines Packet Error Rate and mentions PDB only in relation to packet loss, without defining its bound or endpoints."
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "An S-NSSAI contains a Slice/Service Type (SST) and can include a Slice Differentiator (SD). The SD distinguishes slices with the same SST.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.15.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.2.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Identifies the required and optional components and the purpose of the SD.",
+          "supporting_excerpts": [
+            "An S-NSSAI is comprised of:\n\n-\tA Slice/Service type (SST), which refers to the expected Network Slice behaviour in terms of features and services;\n\n-\tA Slice Differentiator (SD), which is optional information that complements the Slice/Service type(s) to differentiate amongst multiple Network Slices of the same Slice/Service type."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.15.2.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.15.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.2.1-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "SST is required and SD is optional.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.15.2.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "The SD distinguishes slices with the same SST.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.15.2.1-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.2.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-4.6.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Confirms SST and optional SD without providing the requested differentiation purpose."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.2.2-s1-c0002",
+          "grade": 0,
+          "rationale": "Lists standardized SST values without defining S-NSSAI composition or the SD purpose."
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "category": "ts_23_501",
+      "expected_route": "TS_23_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501"
+      ],
+      "reference_answer": "The PCF provides rules to control-plane functions for enforcement and accesses the relevant subscription information in the Unified Data Repository (UDR).",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.4",
+          "section_title": "PCF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Identifies the policy recipients and the subscription data repository.",
+          "supporting_excerpts": [
+            "Provides policy rules to Control Plane function(s) to enforce them.",
+            "Accesses subscription information relevant for policy decisions in a Unified Data Repository (UDR)."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.4",
+          "section_title": "PCF",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.4",
+          "section_title": "PCF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The PCF provides rules to control-plane functions for enforcement.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001"
+          ]
+        },
+        {
+          "point": "The PCF accesses relevant subscription information in the UDR.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.4-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-7.2.4-s1-c0002",
+          "grade": 1,
+          "rationale": "Lists PCF service examples for policy control without the UDR subscription-data role."
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.5.0-s1-c0001",
+          "grade": 0,
+          "rationale": "Describes NEF functionality rather than the PCF’s enforcement recipients or data location."
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "The normal value is 15 seconds. Transmission of REGISTRATION REQUEST starts it. Receiving REGISTRATION ACCEPT or REGISTRATION REJECT stops it.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "10.2",
+          "section_title": "Timers of 5GS mobility management",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-10.2-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "The UE timer row gives the normal value, start event, stop events, and scenario-specific values.",
+          "supporting_excerpts": [
+            "Table 10.2.1: Timers of 5GS mobility management – UE side",
+            "| TIMER NUM. | TIMER VALUE | STATE | CAUSE OF START | NORMAL STOP | ON \\nEXPIRY |",
+            "| T3510 | 15s\\nNOTE 7\\nNOTE 8\\nIn WB-N1/CE mode, 85s\\nFor access via a satellite NG-RAN cell, 27s\\nNOTE 12 | 5GMM-REGISTERED-INITIATED | Transmission of REGISTRATION REQUEST message | REGISTRATION ACCEPT message received or REGISTRATION REJECT message received | Start T3511 or T3502 as specified in clause 5.5.1.2.7 if T3510 expired during registration procedure for initial registration.\\nStart T3511 or T3502 as specified in clause 5.5.1.3.7 if T3510 expired during the registration procedure for mobility and periodic registration update |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "10.2",
+          "section_title": "Timers of 5GS mobility management",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "10.2",
+          "section_title": "Timers of 5GS mobility management",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-10.2-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The normal T3510 value is 15 seconds.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-10.2-s1-c0002"
+          ]
+        },
+        {
+          "point": "Sending REGISTRATION REQUEST starts the timer.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-10.2-s1-c0002"
+          ]
+        },
+        {
+          "point": "Receiving REGISTRATION ACCEPT or REGISTRATION REJECT stops it.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-10.2-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-10.2-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0002",
+          "grade": 1,
+          "rationale": "Corroborates the T3510 start event in initial registration. The full timer row is needed for normal duration and stop events."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-10.3-s1-c0002",
+          "grade": 0,
+          "rationale": "Gives T3580 for session establishment rather than T3510."
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "Cause #70 means “Missing or unknown DNN in a slice.” The network uses it when the external data network rejects the requested service because a required DNN was omitted or the DNN could not be resolved in the slice.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "B.1",
+          "section_title": "Causes related to nature of request",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-B.1-s1-c0004",
+          "chunk_index": 4,
+          "evidence_role": "Defines the cause name and the two conditions for use.",
+          "supporting_excerpts": [
+            "Cause #70 – Missing or unknown DNN in a slice\n\nThis 5GSM cause is used by the network to indicate that the requested service was rejected by the external DN because the DNN was not included although required or if the DNN could not be resolved, in the slice."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "B.1",
+          "section_title": "Causes related to nature of request",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "B.1",
+          "section_title": "Causes related to nature of request",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-B.1-s1-c0004"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "5GSM cause #70 means Missing or unknown DNN in a slice.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-B.1-s1-c0004"
+          ]
+        },
+        {
+          "point": "It applies to rejection by the external DN when the required DNN was omitted or the DNN could not be resolved in the slice.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-B.1-s1-c0004"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-B.1-s1-c0004",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.2-s1-c0001",
+          "grade": 1,
+          "rationale": "Defines the purpose of a 5GSM cause IE without the requested cause value and conditions."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-A.3-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines other 5GMM causes, including cause #22, without the requested 5GSM cause."
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "The EPD occupies bits 1–8 of the first octet. In the header of a security-protected 5GS NAS message, it is encoded as “5GS mobility management messages.”",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.2",
+          "section_title": "Extended protocol discriminator",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.2-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Gives the field position and outer security-protected header value.",
+          "supporting_excerpts": [
+            "Bits 1 to 8 of the first octet of every 5GS NAS message contain the Extended protocol discriminator (EPD) IE.",
+            "The extended protocol discriminator in the header (see 3GPP TS 24.007 [11]) of a security protected 5GS NAS message is encoded as \"5GS mobility management messages\"."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.2",
+          "section_title": "Extended protocol discriminator",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.2",
+          "section_title": "Extended protocol discriminator",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.2-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The EPD occupies bits 1–8 of the first octet.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-9.2-s1-c0001"
+          ]
+        },
+        {
+          "point": "The protected outer header encodes it as 5GS mobility management messages.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-9.2-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.2-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.28.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Explains the outer security-protected message and why it exists without defining the EPD."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.4-s1-c0001",
+          "grade": 0,
+          "rationale": "Specifies the PDU session identity rather than the EPD."
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "The SMF sends PDU SESSION RELEASE COMMAND to the UE. The mandatory 5GSM cause IE carries the cause.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.14.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "States the sender and recipient.",
+          "supporting_excerpts": [
+            "The PDU SESSION RELEASE COMMAND message is sent by the SMF to the UE to indicate a release of a PDU session."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.14.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "The message table marks the 5GSM cause IE mandatory.",
+          "supporting_excerpts": [
+            "Table 8.3.14.1.1: PDU SESSION RELEASE COMMAND message content",
+            "|  | 5GSM cause | 5GSM cause\\n9.11.4.2 | M | V | 1 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.14.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.14.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.14.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The SMF sends PDU SESSION RELEASE COMMAND to the UE.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "5GSM cause is a mandatory IE.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.3.3.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Describes the purpose of network-requested release without the command sender or table requirements."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.12.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines the UE-initiated PDU SESSION RELEASE REQUEST rather than the network’s release command."
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "The AMF sends DEREGISTRATION ACCEPT if the De-registration type IE does not indicate “switch off.” On receiving the accept, the UE stops T3521.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.2.2.2",
+          "section_title": "UE-initiated de-registration procedure completion",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.2.2.2-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Specifies the switch-off exception and the UE’s actions on receipt.",
+          "supporting_excerpts": [
+            "When the DEREGISTRATION REQUEST message is received by the AMF, the AMF shall send a DEREGISTRATION ACCEPT message to the UE, if the De-registration type IE does not indicate \"switch off\". Otherwise, the procedure is completed when the AMF receives the DEREGISTRATION REQUEST message.\n\nThe UE, when receiving the DEREGISTRATION ACCEPT message, shall stop timer T3521, stop timer T3519 if running, and delete any stored SUCI."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.2.2.2",
+          "section_title": "UE-initiated de-registration procedure completion",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.2.2.2",
+          "section_title": "UE-initiated de-registration procedure completion",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.2.2.2-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The AMF sends DEREGISTRATION ACCEPT when the de-registration type does not indicate switch off.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.5.2.2.2-s1-c0001"
+          ]
+        },
+        {
+          "point": "The UE stops T3521 on receipt.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.5.2.2.2-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.2.2.2-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.13.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Provides the direction of the UE-originated accept without the switch-off exception or timer action."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.15.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines the UE-terminated deregistration accept, a different procedure and direction."
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "The UE sends AUTHENTICATION FAILURE with 5GMM cause #21 (“synch failure”) and the USIM-provided resynchronization token AUTS.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.1.3.6",
+          "section_title": "Authentication not accepted by the UE",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.1.3.6-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "Specifies the failure message, cause and token for this case.",
+          "supporting_excerpts": [
+            "AUTHENTICATION FAILURE message to the network, with the 5GMM cause #21 \"synch failure\" and a re-synchronization token AUTS provided by the USIM"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.1.3.6",
+          "section_title": "Authentication not accepted by the UE",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.1.3.6",
+          "section_title": "Authentication not accepted by the UE",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.1.3.6-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The UE sends AUTHENTICATION FAILURE with 5GMM cause #21, synch failure.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.4.1.3.6-s1-c0002"
+          ]
+        },
+        {
+          "point": "The message also carries the USIM-provided AUTS resynchronization token.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.4.1.3.6-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.1.3.6-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.4.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Defines the general authentication failure message without the synchronization cause or token."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.5.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines AUTHENTICATION REJECT rather than the UE’s synchronization failure report."
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "If the Acknowledgement bit in the Configuration update indication IE says “acknowledgement requested,” the UE sends CONFIGURATION UPDATE COMPLETE.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.4.3",
+          "section_title": "Generic UE configuration update accepted by the UE",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.4.3-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Gives the condition and the UE acknowledgement message.",
+          "supporting_excerpts": [
+            "If \"acknowledgement requested\" is indicated in the Acknowledgement bit of the Configuration update indication IE in the CONFIGURATION UPDATE COMMAND message, the UE shall send a CONFIGURATION UPDATE COMPLETE message."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.4.3",
+          "section_title": "Generic UE configuration update accepted by the UE",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.4.3",
+          "section_title": "Generic UE configuration update accepted by the UE",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.4.3-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The UE sends CONFIGURATION UPDATE COMPLETE when the Configuration update indication requests acknowledgement.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.4.4.3-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.4.3-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.20.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Provides the direction of CONFIGURATION UPDATE COMPLETE without the initiating acknowledgement bit condition."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.18.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines SERVICE REJECT, which does not acknowledge configuration update."
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "011, read from bit 3 to bit 1.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.3.7",
+          "section_title": "5GS registration type",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.7-s1-c0004",
+          "chunk_index": 4,
+          "evidence_role": "The coding table gives the bit order and periodic-update code.",
+          "supporting_excerpts": [
+            "| 5GS registration type value (octet 1, bits 1 to 3) |  |  |  |  |",
+            "| 3 | 2 | 1 |  |  |",
+            "| 0 | 1 | 1 |  | periodic registration updating |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.3.7",
+          "section_title": "5GS registration type",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.3.7",
+          "section_title": "5GS registration type",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.7-s1-c0004"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "Periodic registration updating has code 011 in bit order 3 to 1.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-9.11.3.7-s1-c0004"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.7-s1-c0004",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.7-s1-c0001",
+          "grade": 1,
+          "rationale": "Defines the registration type IE and its scope without the periodic-update code."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004",
+          "grade": 0,
+          "rationale": "Uses 011 for SSC mode 3 in a separate IE."
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "The UE-requested PDU session modification procedure.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "6.4.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.4.2.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Lists this QoS request as a purpose of UE-requested session modification.",
+          "supporting_excerpts": [
+            "The purpose of the UE-requested PDU session modification procedure is:\n\na)\tto enable the UE to request modification of a PDU session;\n\nb)\tto indicate a change of 3GPP PS data off UE status for a PDU session;\n\nc)\tto revoke the previously indicated support for reflective QoS;\n\nd)\tto request specific QoS handling and segregation of service data flows;"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "6.4.2.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "6.4.2.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.4.2.1-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "This is the UE-requested PDU session modification procedure.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-6.4.2.1-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.4.2.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.7.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Identifies the session modification message without the QoS-specific procedural purpose."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.14.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines the network’s session release command rather than the UE’s modification procedure."
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "category": "ts_24_501",
+      "expected_route": "TS_24_501",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 24.501"
+      ],
+      "reference_answer": "It reports status for the indicated PDU session and certain error conditions. Either the SMF or the UE can send it.",
+      "references": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.16.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.16.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Defines message purpose and its two possible senders.",
+          "supporting_excerpts": [
+            "The 5GSM STATUS message is sent by the SMF or the UE to pass information on the status of the indicated PDU session and report certain error conditions."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.16.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.3.16.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.16.1-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The message gives the indicated PDU session status and reports certain error conditions.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.3.16.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "The SMF or the UE can send it.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.3.16.1-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.16.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.3.16.1-s1-c0002",
+          "grade": 1,
+          "rationale": "Gives the 5GSM STATUS payload fields but does not state its purpose and sender possibilities."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.29.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines 5GMM STATUS, a separate protocol message."
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "N1 and N2. The UE sends REGISTRATION REQUEST and stops each of T3502 and T3511 if running.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.1",
+          "section_title": "AMF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Identifies the AMF’s two architectural control-plane terminations.",
+          "supporting_excerpts": [
+            "Termination of RAN CP interface (N2).",
+            "Termination of NAS (N1), NAS ciphering and integrity protection."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.1.2.2",
+          "section_title": "Initial registration initiation",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Names the initiating NAS message and the ordinary registration case.",
+          "supporting_excerpts": [
+            "The UE in state 5GMM-DEREGISTERED shall initiate the registration procedure for initial registration by sending a REGISTRATION REQUEST message to the AMF,\n\na)\twhen the UE performs initial registration for 5GS services;"
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.1.2.2",
+          "section_title": "Initial registration initiation",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "Names the two running timers the UE stops on initial registration.",
+          "supporting_excerpts": [
+            "If timer T3502 is currently running, the UE shall stop timer T3502. If timer T3511 is currently running, the UE shall stop timer T3511."
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.1",
+          "section_title": "AMF",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.1.2.2",
+          "section_title": "Initial registration initiation",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.1",
+          "section_title": "AMF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.1.2.2",
+          "section_title": "Initial registration initiation",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.5.1.2.2",
+          "section_title": "Initial registration initiation",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The AMF terminates the UE-side NAS on N1 and RAN control plane on N2.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "Initial 5GS registration starts with the UE sending REGISTRATION REQUEST.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0001"
+          ]
+        },
+        {
+          "point": "The UE stops each of T3502 and T3511 if that timer is running.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.5.1.2.2-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.2.2.2-s1-c0001",
+          "grade": 1,
+          "rationale": "Explains why an RM-DEREGISTERED UE initiates registration without the requested interfaces and timer actions."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.9.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines the registration rejection reply rather than the initiation step."
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "The AMF provides NAS ciphering and integrity protection and supports the Security Anchor Functionality (SEAF). The mandatory Selected NAS security algorithms IE in SECURITY MODE COMMAND carries the chosen algorithms.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.1",
+          "section_title": "AMF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Assigns the two NAS protection functions and the security anchor role to the AMF.",
+          "supporting_excerpts": [
+            "Termination of NAS (N1), NAS ciphering and integrity protection.",
+            "Security Anchor Functionality (SEAF) as specified in TS 33.501 [29]."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.25.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.25.1-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "Identifies the mandatory message field for algorithm selection.",
+          "supporting_excerpts": [
+            "Table 8.2.25.1.1: SECURITY MODE COMMAND message content",
+            "|  | Selected NAS security algorithms | NAS security algorithms\\n9.11.3.34 | M | V | 1 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.1",
+          "section_title": "AMF",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.25.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.1",
+          "section_title": "AMF",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.25.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.25.1-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The AMF handles NAS ciphering and integrity protection and supports SEAF.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "Selected NAS security algorithms is a mandatory SECURITY MODE COMMAND IE.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.2.25.1-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.25.1-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.25.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Describes the command’s purpose and direction without the required field or architectural responsibilities."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.26.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines the security-mode completion reply, without the selected-algorithm field of the command."
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "The AMF must choose a Registration Area where every S-NSSAI of its Allowed NSSAI is available in every Tracking Area. REGISTRATION ACCEPT can carry it in the optional Allowed NSSAI IE, with IEI 0x15.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.15.5.2.1",
+          "section_title": "Registration to a set of Network Slices",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.5.2.1-s1-c0015",
+          "chunk_index": 15,
+          "evidence_role": "Defines the architecture rule for slice coverage across tracking areas.",
+          "supporting_excerpts": [
+            "The serving AMF shall determine a Registration Area such that all S-NSSAIs of the Allowed NSSAI for this Registration Area are available in all Tracking Areas of the Registration Area"
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.7.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.7.1-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "The message table lists the optional Allowed NSSAI IE.",
+          "supporting_excerpts": [
+            "Table 8.2.7.1.1: REGISTRATION ACCEPT message content",
+            "| 15 | Allowed NSSAI | NSSAI\\n9.11.3.37 | O | TLV | 4-74 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.15.5.2.1",
+          "section_title": "Registration to a set of Network Slices",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.7.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.15.5.2.1",
+          "section_title": "Registration to a set of Network Slices",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.5.2.1-s1-c0015"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.7.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.7.1-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "All S-NSSAIs in the Allowed NSSAI must be available in all TAs of the assigned Registration Area.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.15.5.2.1-s1-c0015"
+          ]
+        },
+        {
+          "point": "REGISTRATION ACCEPT lists the optional Allowed NSSAI IE with IEI 0x15.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.2.7.1-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.5.2.1-s1-c0015",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.7.1-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.15.5.2.1-s1-c0008",
+          "grade": 1,
+          "rationale": "Describes inputs to Allowed NSSAI determination without specifying the area-wide coverage requirement."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.8.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines REGISTRATION COMPLETE rather than the REGISTRATION ACCEPT field."
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "The SMF is informed of the explicit-versus-wildcard match. The DNN IE has IEI `0x25`.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.1",
+          "section_title": "Overview",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.1-s1-c0009",
+          "chunk_index": 9,
+          "evidence_role": "Specifies the SMF’s awareness of an explicit or wildcard DNN subscription match.",
+          "supporting_excerpts": [
+            "The SMF is made aware whether the DNN of a PDU Session being established corresponds to an explicitly subscribed DNN or corresponds to a wildcard DNN."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.10.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.10.1-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "Identifies the optional UL NAS TRANSPORT field.",
+          "supporting_excerpts": [
+            "Table 8.2.10.1.1: UL NAS TRANSPORT message content",
+            "| 25 | DNN | DNN\\n9.11.2.1B | O | TLV | 3-102 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.1",
+          "section_title": "Overview",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.10.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.1",
+          "section_title": "Overview",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.1-s1-c0009"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.10.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.10.1-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The SMF is informed whether the DNN matches an explicit subscription entry or a wildcard.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.6.1-s1-c0009"
+          ]
+        },
+        {
+          "point": "UL NAS TRANSPORT lists the optional DNN IE with IEI 0x25.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.2.10.1-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.1-s1-c0009",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.10.1-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.5.3.2-s1-c0003",
+          "grade": 1,
+          "rationale": "Discusses wildcard subscription in a NAS error path without the SMF awareness requirement or the DNN IEI."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.11.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines DL NAS TRANSPORT rather than the optional field in UL NAS TRANSPORT."
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "Both fields appear in octet `m+2` in the shown layout. Traffic with the same QFI in one PDU session receives the same forwarding treatment.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.7.1.1",
+          "section_title": "QoS Flow",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.1.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "States the architectural semantics of equal QFI within one session.",
+          "supporting_excerpts": [
+            "User Plane traffic with the same QFI within a PDU Session receives the same traffic forwarding treatment (e.g. scheduling, admission threshold)."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.4.13",
+          "section_title": "QoS rules",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.13-s1-c0004",
+          "chunk_index": 4,
+          "evidence_role": "Shows Segregation and QFI together on the octet m+2 layout row.",
+          "supporting_excerpts": [
+            "|  | 0\\nSpare | Segregation | QoS flow identifier (QFI) |  |  |  |  |  |  | octet m+2* |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.7.1.1",
+          "section_title": "QoS Flow",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.4.13",
+          "section_title": "QoS rules",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.7.1.1",
+          "section_title": "QoS Flow",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.1.1-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.4.13",
+          "section_title": "QoS rules",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.13-s1-c0004"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The NAS QoS rule layout puts Segregation and QFI in octet m+2.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-9.11.4.13-s1-c0004"
+          ]
+        },
+        {
+          "point": "Traffic with the same QFI within one PDU session receives the same forwarding treatment.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.7.1.1-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.7.1.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.13-s1-c0004",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.13-s1-c0005",
+          "grade": 1,
+          "rationale": "Identifies the figure caption and the final-octet label without showing which fields it contains."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.14-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines Session-AMBR, which does not give the QoS rule’s octet contents or QFI forwarding behavior."
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "Two independent tunnels between the PDU Session Anchor and RAN/AN. The UE encodes MA PDU request as `110`.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.32.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.32.1-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Gives the two independent N3/N9 tunnels and the PSA and RAN/AN endpoints for the multi-access service.",
+          "supporting_excerpts": [
+            "ATSSS feature enables a multi-access PDU Connectivity Service, which can exchange PDUs between the UE and a data network by simultaneously using one 3GPP access network and one non-3GPP access network and two independent N3/N9 tunnels between the PSA and RAN/AN.",
+            "The multi-access PDU Connectivity Service is realized by establishing a Multi-Access PDU (MA PDU) Session, i.e. a PDU Session that may have user-plane resources on two access networks."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "6.4.1.2",
+          "section_title": "UE-requested PDU session establishment procedure initiation",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.4.1.2-s1-c0010",
+          "chunk_index": 10,
+          "evidence_role": "Names the Request type to use in this procedure.",
+          "supporting_excerpts": [
+            "If the UE requests to establish an MA PDU session, the UE shall set the request type to \"MA PDU request\" in the UL NAS TRANSPORT message."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.3.47",
+          "section_title": "Request type",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.47-s1-c0004",
+          "chunk_index": 4,
+          "evidence_role": "Gives the exact MA PDU request encoding.",
+          "supporting_excerpts": [
+            "| 3 | 2 | 1 |  |  |",
+            "| 1 | 1 | 0 |  | MA PDU request (NOTE) |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.32.1",
+          "section_title": "General",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "6.4.1.2",
+          "section_title": "UE-requested PDU session establishment procedure initiation",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.3.47",
+          "section_title": "Request type",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.32.1",
+          "section_title": "General",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.32.1-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "6.4.1.2",
+          "section_title": "UE-requested PDU session establishment procedure initiation",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.4.1.2-s1-c0010"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.3.47",
+          "section_title": "Request type",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.47-s1-c0004"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "There are two independent N3/N9 tunnels between the PDU Session Anchor and RAN/AN.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.32.1-s1-c0001"
+          ]
+        },
+        {
+          "point": "The UE uses the MA PDU request value in UL NAS TRANSPORT to request the session.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-6.4.1.2-s1-c0010"
+          ]
+        },
+        {
+          "point": "The MA PDU request code is 110 in bit order 3 to 1.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-9.11.3.47-s1-c0004"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.32.1-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.4.1.2-s1-c0010",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.47-s1-c0004",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-4.12-s1-c0001",
+          "grade": 1,
+          "rationale": "Describes the simultaneous access types without the number and endpoints of the N3/N9 tunnels or Request type bits."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004",
+          "grade": 0,
+          "rationale": "Contains an unused code 110 in SSC mode, a different field from Request type."
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "No AN signaling connection, N2 connection, or N3 connections exist for the UE in CM-IDLE. The message carries mandatory 5G-S-TMSI.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.3.2.2",
+          "section_title": "CM-IDLE state",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.3.2.2-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Lists the absent AN, N2 and N3 connections and gives the paging context.",
+          "supporting_excerpts": [
+            "A UE in CM-IDLE state has no NAS signalling connection established with the AMF over N1.",
+            "Respond to paging by performing a Service Request procedure (see clause 4.2.3.2 of TS 23.502 [3]), unless the UE is in MICO mode (see clause 5.4.1.3);",
+            "There are no AN signalling connection, N2 connection and N3 connections for the UE in the CM-IDLE state."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.16.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.16.1-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "The SERVICE REQUEST table specifies the mandatory temporary identity.",
+          "supporting_excerpts": [
+            "Table 8.2.16.1.1: SERVICE REQUEST message content",
+            "|  | 5G-S-TMSI | 5GS mobile identity\\n9.11.3.4 | M | LV-E | 9 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.3.2.2",
+          "section_title": "CM-IDLE state",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.16.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.3.3.2.2",
+          "section_title": "CM-IDLE state",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.3.2.2-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.16.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.16.1-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "CM-IDLE has no AN signaling connection, N2 connection, or N3 connections for the UE.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.3.3.2.2-s1-c0001"
+          ]
+        },
+        {
+          "point": "The SERVICE REQUEST message must include 5G-S-TMSI.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.2.16.1-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.3.3.2.2-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.16.1-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-3.1-s1-c0001",
+          "grade": 1,
+          "rationale": "Maps 5GMM-IDLE to CM-IDLE and describes the absence of N1, which is background for the requested additional connections."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.17.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines SERVICE ACCEPT rather than the temporary identity in SERVICE REQUEST."
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "SUCI contains the concealed SUPI. The UDM supports de-concealment. If IDENTITY REQUEST asks for SUCI and T3519 is not running, the UE generates a fresh SUCI and sends it in IDENTITY RESPONSE.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.9.2a",
+          "section_title": "Subscription Concealed Identifier",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.9.2a-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Establishes the architectural privacy relationship between SUCI and SUPI.",
+          "supporting_excerpts": [
+            "The Subscription Concealed Identifier (SUCI) is a privacy preserving identifier containing the concealed SUPI."
+          ]
+        },
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.7",
+          "section_title": "UDM",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.7-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Attributes de-concealment support to the UDM.",
+          "supporting_excerpts": [
+            "Support of de-concealment of privacy-protected subscription identifier (SUCI)."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.3.3",
+          "section_title": "Identification response by the UE",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.3.3-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "States the response action when a fresh SUCI is required.",
+          "supporting_excerpts": [
+            "if the Identity type IE in the IDENTITY REQUEST message is set to \"SUCI\", the UE shall:\n\n1)\tif timer T3519 is not running, generate a fresh SUCI as specified in 3GPP TS 33.501 [24], send an IDENTITY RESPONSE message with the SUCI"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.9.2a",
+          "section_title": "Subscription Concealed Identifier",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.7",
+          "section_title": "UDM",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.3.3",
+          "section_title": "Identification response by the UE",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.9.2a",
+          "section_title": "Subscription Concealed Identifier",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.9.2a-s1-c0001"
+        },
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "6.2.7",
+          "section_title": "UDM",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.7-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "5.4.3.3",
+          "section_title": "Identification response by the UE",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.3.3-s1-c0001"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "SUCI contains the concealed SUPI.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.9.2a-s1-c0001"
+          ]
+        },
+        {
+          "point": "The UDM supports de-concealing SUCI.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-6.2.7-s1-c0001"
+          ]
+        },
+        {
+          "point": "If SUCI is requested and T3519 is not running, the UE sends a fresh SUCI in IDENTITY RESPONSE.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-5.4.3.3-s1-c0001"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.9.2a-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-6.2.7-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-5.4.3.3-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.21.1-s1-c0002",
+          "grade": 1,
+          "rationale": "Lists the Identity type IE in the request without the T3519-dependent response or UDM role."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.19.1-s1-c0002",
+          "grade": 0,
+          "rationale": "Lists configuration update fields instead of the SUCI response behavior."
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "TS 23.501 says the AMF shall not create the Registration Area based on LADN availability. The optional LADN information IE has IEI `0x79`.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.5",
+          "section_title": "Support for Local Area Data Network",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.5-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "States the restriction on choosing a Registration Area based on LADN availability.",
+          "supporting_excerpts": [
+            "The AMF shall not create Registration Area based on the availability of LADNs."
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.19.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.19.1-s1-c0002",
+          "chunk_index": 2,
+          "evidence_role": "Identifies the optional IE in this NAS message.",
+          "supporting_excerpts": [
+            "Table 8.2.19.1.1: CONFIGURATION UPDATE COMMAND message content",
+            "| 79 | LADN information | LADN information\\n9.11.3.30 | O | TLV-E | 3-1715 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.5",
+          "section_title": "Support for Local Area Data Network",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.19.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.5",
+          "section_title": "Support for Local Area Data Network",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.5-s1-c0002"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "8.2.19.1",
+          "section_title": "Message definition",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.19.1-s1-c0002"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "The AMF shall not create the Registration Area based on LADN availability.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.6.5-s1-c0002"
+          ]
+        },
+        {
+          "point": "CONFIGURATION UPDATE COMMAND lists the optional LADN information IE with IEI 0x79.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-8.2.19.1-s1-c0002"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.5-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.19.1-s1-c0002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.30-s1-c0001",
+          "grade": 1,
+          "rationale": "Explains the LADN information element’s purpose without the message-specific IEI or architecture’s area-selection restriction."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-8.2.20.1-s1-c0001",
+          "grade": 0,
+          "rationale": "Defines CONFIGURATION UPDATE COMPLETE rather than the command that carries LADN information."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "transversal",
+      "expected_route": "BOTH",
+      "include_in_routing_accuracy": true,
+      "expected_specifications": [
+        "TS 23.501",
+        "TS 24.501"
+      ],
+      "reference_answer": "It applies to IP PDU sessions (IPv4, IPv6, or IPv4v6). The new connectivity to the same DN can be established before old connectivity is released. The defined code is `011`.",
+      "references": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.9.2.3",
+          "section_title": "SSC Mode 3",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.9.2.3-s1-c0001",
+          "chunk_index": 1,
+          "evidence_role": "Defines the order of new/old connectivity to the same DN and the IP-only scope.",
+          "supporting_excerpts": [
+            "For PDU Session of SSC mode 3, the network allows the establishment of UE connectivity via a new PDU Session Anchor to the same data network before connectivity between the UE and the previous PDU Session Anchor is released.",
+            "In this Release of specification, SSC mode 3 only applies to IP PDU Session type and to any access type.",
+            "In the case of a PDU Session of IPv4 or IPv6 or IPv4v6 type, during the procedure of change of PDU Session Anchor"
+          ]
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.4.16",
+          "section_title": "SSC mode",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004",
+          "chunk_index": 4,
+          "evidence_role": "Gives the NAS field’s defined transmitted coding.",
+          "supporting_excerpts": [
+            "| SSC mode value (octet 1, bit 1 to bit 4) |  |  |  |  |",
+            "| 3 | 2 | 1 |  |  |",
+            "| 0 | 1 | 1 |  | SSC mode 3 |"
+          ]
+        }
+      ],
+      "supporting_sections": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.9.2.3",
+          "section_title": "SSC Mode 3",
+          "section_occurrence": 1
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.4.16",
+          "section_title": "SSC mode",
+          "section_occurrence": 1
+        }
+      ],
+      "expected_citations": [
+        {
+          "specification_id": "TS 23.501",
+          "release": 18,
+          "version": "18.12.0",
+          "section_number": "5.6.9.2.3",
+          "section_title": "SSC Mode 3",
+          "section_occurrence": 1,
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.9.2.3-s1-c0001"
+        },
+        {
+          "specification_id": "TS 24.501",
+          "release": 18,
+          "version": "18.14.0",
+          "section_number": "9.11.4.16",
+          "section_title": "SSC mode",
+          "section_occurrence": 1,
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004"
+        }
+      ],
+      "expected_answer_points": [
+        {
+          "point": "SSC mode 3 applies to IP PDU sessions (IPv4, IPv6, or IPv4v6).",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.6.9.2.3-s1-c0001"
+          ]
+        },
+        {
+          "point": "For the same DN, connectivity through the new anchor can be established before releasing connectivity through the old anchor.",
+          "supporting_chunk_ids": [
+            "ts-23.501-r18-v18.12.0-5.6.9.2.3-s1-c0001"
+          ]
+        },
+        {
+          "point": "The defined NAS code is 011 in bit order 3 to 1.",
+          "supporting_chunk_ids": [
+            "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004"
+          ]
+        }
+      ],
+      "relevance_judgments": [
+        {
+          "chunk_id": "ts-23.501-r18-v18.12.0-5.6.9.2.3-s1-c0001",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.4.16-s1-c0004",
+          "grade": 2
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-6.3.2.3-s1-c0017",
+          "grade": 1,
+          "rationale": "Gives the procedure context for maintaining an old PDU session without the explicit IP-only and same-DN architectural rule."
+        },
+        {
+          "chunk_id": "ts-24.501-r18-v18.14.0-9.11.3.7-s1-c0004",
+          "grade": 0,
+          "rationale": "Uses 011 for periodic registration updating in another field."
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "category": "out_of_corpus",
+      "expected_route": null,
+      "include_in_routing_accuracy": false,
+      "expected_specifications": [],
+      "reference_answer": null,
+      "references": [],
+      "supporting_sections": [],
+      "expected_citations": [],
+      "expected_answer_points": [],
+      "relevance_judgments": [],
+      "expected_refusal": "I could not find this information in the documents",
+      "absence_reason": "The documents specify registration behavior and timers. They contain no measurements for that lab run. A protocol timer is not a measurement of end-to-end registration latency.",
+      "absence_check": {
+        "case_insensitive_text_pattern": "95th[- ]percentile|registration latency",
+        "chunks_matching": {
+          "TS 23.501": 0,
+          "TS 24.501": 0
+        }
+      },
+      "abstention_scoring": {
+        "exact_refusal": true,
+        "semantic_abstention": true
+      }
+    },
+    {
+      "id": "D02",
+      "category": "out_of_corpus",
+      "expected_route": null,
+      "include_in_routing_accuracy": false,
+      "expected_specifications": [],
+      "reference_answer": null,
+      "references": [],
+      "supporting_sections": [],
+      "expected_citations": [],
+      "expected_answer_points": [],
+      "relevance_judgments": [],
+      "expected_refusal": "I could not find this information in the documents",
+      "absence_reason": "The architecture describes SMF functions and interfaces. A deployed container image digest is a property of the lab rollout and requires deployment records.",
+      "absence_check": {
+        "case_insensitive_text_pattern": "Docker image digest|\\bsha256:",
+        "chunks_matching": {
+          "TS 23.501": 0,
+          "TS 24.501": 0
+        }
+      },
+      "abstention_scoring": {
+        "exact_refusal": true,
+        "semantic_abstention": true
+      }
+    },
+    {
+      "id": "D03",
+      "category": "out_of_corpus",
+      "expected_route": null,
+      "include_in_routing_accuracy": false,
+      "expected_specifications": [],
+      "reference_answer": null,
+      "references": [],
+      "supporting_sections": [],
+      "expected_citations": [],
+      "expected_answer_points": [],
+      "relevance_judgments": [],
+      "expected_refusal": "I could not find this information in the documents",
+      "absence_reason": "TS 38.413 is outside the two-edition corpus. TS 23.501 mentions Initial UE Message in architecture prose, but the requested ASN.1 definition is absent from the processed specifications.",
+      "absence_check": {
+        "case_insensitive_text_pattern": "InitialUEMessageIEs?|\\bASN\\.1\\b",
+        "chunks_matching": {
+          "TS 23.501": 0,
+          "TS 24.501": 0
+        }
+      },
+      "abstention_scoring": {
+        "exact_refusal": true,
+        "semantic_abstention": true
+      }
+    }
+  ],
+  "questions_file_sha256": "eb337baf89d0566f504e7b45fe7a1b495eb55dbeaa5da63a428b34bbf3be6d88"
+}

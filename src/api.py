@@ -6,14 +6,14 @@ from argparse import Namespace
 from collections.abc import Awaitable, Callable
 from contextlib import closing
 from pathlib import Path
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
@@ -41,7 +41,9 @@ app = FastAPI(title="5G Spec Assistant API", version="0.1.0")
 class SearchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    question: str = Field(min_length=1, max_length=2000)
+    question: Annotated[
+        str, StringConstraints(strip_whitespace=False, min_length=1, max_length=2000)
+    ]
     retrieval_mode: RetrievalMode = "hybrid"
     automatic_routing: bool = Field(default=False, strict=True)
     rerank: bool = Field(default=True, strict=True)
@@ -51,6 +53,8 @@ class SearchRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_candidate_count(self) -> Self:
+        if not self.question.strip():
+            raise ValueError("Question must contain text.")
         if self.rerank and self.candidate_k < self.top_k:
             raise ValueError("Candidate count must be at least top-k when reranking.")
         return self

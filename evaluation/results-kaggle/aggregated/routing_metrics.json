@@ -1,0 +1,66 @@
+{
+  "classification": {
+    "count": 30,
+    "accuracy": 0.8,
+    "macro_f1": 0.8027065527065527,
+    "fallback_count": 0,
+    "fallback_frequency": 0.0,
+    "per_class": {
+      "TS_23_501": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "TS_24_501": {
+        "support": 10,
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692307692307693
+      },
+      "BOTH": {
+        "support": 10,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.7499999999999999
+      }
+    },
+    "confusion_matrix": {
+      "TS_23_501": {
+        "TS_23_501": 8,
+        "TS_24_501": 2,
+        "BOTH": 0
+      },
+      "TS_24_501": {
+        "TS_23_501": 0,
+        "TS_24_501": 10,
+        "BOTH": 0
+      },
+      "BOTH": {
+        "TS_23_501": 0,
+        "TS_24_501": 4,
+        "BOTH": 6
+      }
+    }
+  },
+  "retrieval_comparison": {
+    "no_routing": {
+      "count": 30,
+      "recall@5": 0.5277777777777778,
+      "recall@10": 0.5527777777777778,
+      "mrr@5": 0.7861111111111111
+    },
+    "oracle": {
+      "count": 30,
+      "recall@5": 0.5777777777777777,
+      "recall@10": 0.6027777777777777,
+      "mrr@5": 0.825
+    },
+    "automatic": {
+      "count": 30,
+      "recall@5": 0.5055555555555555,
+      "recall@10": 0.5305555555555556,
+      "mrr@5": 0.7416666666666667
+    }
+  }
+}
