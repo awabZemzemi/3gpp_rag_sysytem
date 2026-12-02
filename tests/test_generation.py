@@ -158,6 +158,46 @@ def test_invalid_or_missing_citations_suppress_generated_text(groq_create, text,
     result = answer.generate_answer(evidence, 512)
     assert result.fallback_reason == reason and result.fallback_used
     assert result.answer == answer.UNAVAILABLE and result.citations == []
+    assert result.generation_api_requests == groq_create.call_count == 2
+
+
+@pytest.mark.parametrize(
+    "first_draft", ["Segregation and QFI are in octet m+2 [S7].", "No source."]
+)
+def test_citation_repair_keeps_supported_partial_answer(groq_create, first_draft):
+    evidence = context.build_context(
+        "Which octet has Segregation and QFI, and how is that traffic handled?",
+        [_hit("rule", "Segregation | QFI | octet m+2", "TS 24.501")],
+        1000,
+    )
+    supported = "Segregation and QFI are in octet m+2 [S1]."
+    groq_create.side_effect = [_reply(first_draft), _reply(supported, insufficient=True)]
+    result = answer.generate_answer(evidence, 512)
+    assert result.answer == f"{supported}\n\n{answer.PARTIAL_EVIDENCE}"
+    assert result.insufficient_evidence and not result.fallback_used
+    assert [(ref.source_id, ref.chunk_id) for ref in result.citations] == [("S1", "rule")]
+    assert result.generation_api_requests == groq_create.call_count == 2
+    first, retry = (call.kwargs["messages"] for call in groq_create.call_args_list)
+    assert retry[-1] == first[-1] == {"role": "user", "content": evidence.payload}
+    assert retry[0]["content"] != first[0]["content"]
+    assert first_draft not in retry[0]["content"]
+
+
+def test_citation_repair_can_abstain_or_report_provider_failure(groq_create):
+    evidence = context.build_context("Question?", [_hit("a", "AMF")], 1000)
+    invalid = _reply("Claim [S7].")
+    groq_create.side_effect = [invalid, _reply("", insufficient=True)]
+    result = answer.generate_answer(evidence, 512)
+    assert result.answer == answer.INSUFFICIENT
+    assert result.insufficient_evidence and not result.fallback_used and not result.citations
+    assert result.generation_api_requests == 2
+
+    groq_create.side_effect = [
+        invalid,
+        APITimeoutError(request=httpx.Request("POST", "https://api.groq.com")),
+    ]
+    result = answer.generate_answer(evidence, 512)
+    assert result.fallback_reason == "timeout" and result.generation_api_requests == 2
 
 
 def test_partial_evidence_keeps_supported_answer(groq_create):
@@ -181,7 +221,7 @@ def test_full_abstention_returns_exact_benchmark_refusal(groq_create, has_contex
     assert result.answer == "I could not find this information in the documents"
     assert result.insufficient_evidence and result.citations == []
     assert result.fallback_used == bool(draft_text)
-    assert groq_create.call_count == int(has_context)
+    assert groq_create.call_count == int(has_context) + bool(draft_text)
 
 
 def test_empty_context_skips_generation(monkeypatch):

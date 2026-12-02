@@ -1,10 +1,11 @@
-import { BookOpen, MessageSquare, Plus, Settings, Trash2, X } from 'lucide-react'
+import { BookOpen, ChartNoAxesColumnIncreasing, MessageSquare, Plus, Settings, Trash2, X } from 'lucide-react'
 import { Brand } from './Primitives'
 import type { Conversation } from '../types'
 
 interface Props {
   conversations: Conversation[]
   activeId: string | null
+  evaluationOpen: boolean
   open: boolean
   research: boolean
   onSelect: (id: string) => void
@@ -18,13 +19,17 @@ interface Props {
 export function Sidebar(props: Props) {
   return <>
     {props.open && <button type="button" className="sidebar-backdrop" aria-label="Close navigation" onClick={props.onClose} />}
-    <aside id="conversation-sidebar" className={props.open ? 'sidebar sidebar-open' : 'sidebar'} aria-label="Conversations">
+    <aside id="conversation-sidebar" className={props.open ? 'sidebar sidebar-open' : 'sidebar'} aria-label="Workspace">
       <div className="sidebar-brand">
         <Brand />
         <div><strong>5G Spec Assistant</strong><span>3GPP RESEARCH WORKSPACE</span></div>
         <button type="button" className="icon-button mobile-only ml-auto" aria-label="Close sidebar" onClick={props.onClose}><X size={20} /></button>
       </div>
       <button type="button" className="new-chat" onClick={props.onNew}><Plus size={18} /> New conversation</button>
+      <a className="settings-entry evaluation-entry" href="#evaluation"
+        aria-current={props.evaluationOpen ? 'page' : undefined} onClick={props.onClose}>
+        <ChartNoAxesColumnIncreasing size={18} /> Evaluation
+      </a>
       <nav className="history" aria-label="Conversation history">
         <div className="history-heading">
           <h2>Conversations</h2>

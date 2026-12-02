@@ -15,3 +15,12 @@ data/processed/*
 /frontend/dist/
 /frontend/.env.*
 !/frontend/.env.example
+
+# Local benchmark runs and regenerated summaries from the partial checkpoint
+/evaluation/runs/
+/evaluation/results/.run.lock
+/evaluation/results/aggregated/
+/evaluation/results/charts/
+/evaluation/results/evaluation_report_draft.md
+/evaluation/results/manual_review.md
+/evaluation/results-kaggle/.run.lock

@@ -138,12 +138,15 @@ class Provider:
         data = run.data[label]
         journal = data["pending"].setdefault(key, {})
         events = []
+        attempts = Counter()
 
         def create(**kwargs):
             user = next(m["content"] for m in kwargs["messages"] if m["role"] == "user")
             kind = "generation" if user.lstrip().startswith('{"question":') else "routing"
+            attempts[kind] += 1
+            request_key = kind if attempts[kind] == 1 else f"{kind}:{attempts[kind]}"
             signature = digest(json.dumps(kwargs, sort_keys=True).encode())
-            previous = journal.get(kind)
+            previous = journal.get(request_key)
             if previous:
                 require(previous["signature"] == signature, f"Request changed on resume: {key}.")
                 events.append(previous["event"] | {"resumed": True})
@@ -208,7 +211,7 @@ class Provider:
                 "duration_ms": (perf_counter() - start) * 1000,
             }
             events.append(event)
-            journal[kind] = {
+            journal[request_key] = {
                 "signature": signature,
                 "event": event,
                 "response": reply.model_dump(mode="json"),
@@ -448,11 +451,14 @@ def generation(run, cases, provider, chunks):
             args = options(case["question"], rerank=True, route=True, top_k=5)
             answer, hits, context = cli.ask_question(args)
             check_provider(events)
-        completion = next((call for call in events if call["kind"] == "generation"), None)
-        actual = completion["context_sent"] if completion is not None else None
-        if completion is not None:
-            require(actual == context.payload, f"Actual Groq context mismatch for {identifier}.")
-            stages["generation_ms"] = completion["duration_ms"]
+        completions = [call for call in events if call["kind"] == "generation"]
+        actual = completions[0]["context_sent"] if completions else None
+        if completions:
+            require(
+                all(call["context_sent"] == context.payload for call in completions),
+                f"Actual Groq context mismatch for {identifier}.",
+            )
+            stages["generation_ms"] = sum(call["duration_ms"] for call in completions)
         stages["total_ms"] = (perf_counter() - start) * 1000
         run.record(
             "generation",

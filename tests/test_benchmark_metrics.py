@@ -82,7 +82,8 @@ def test_parse_reset_intervals(value, seconds):
     assert delay_seconds(value) == pytest.approx(seconds)
 
 
-def test_resume_reuses_successful_provider_completion(monkeypatch, tmp_path):
+@pytest.mark.parametrize("repair", [False, True])
+def test_resume_reuses_successful_provider_completion(monkeypatch, tmp_path, repair):
     reply = ChatCompletion.model_validate(
         {
             "id": "test",
@@ -109,11 +110,18 @@ def test_resume_reuses_successful_provider_completion(monkeypatch, tmp_path):
     provider = Provider()
     payload = '{"question":"Test","sources":[]}'
     kwargs = {"model": "test", "messages": [{"role": "user", "content": payload}]}
+    requests = [kwargs]
+    if repair:
+        requests.append(
+            kwargs | {"messages": [{"role": "system", "content": "Repair."}, *kwargs["messages"]]}
+        )
     with provider.trace(store, "generation", "A01") as events:
-        assert completions.create(**kwargs) == reply
-        assert events[0]["context_sent"] == payload
+        for request in requests:
+            assert completions.create(**request) == reply
+        assert [event["context_sent"] for event in events] == [payload] * len(requests)
     store = Checkpoint(tmp_path, {}, {}, True)
     with provider.trace(store, "generation", "A01") as events:
-        assert completions.create(**kwargs) == reply
-        assert events[0]["resumed"] is True
-    send.assert_called_once_with(**kwargs)
+        for request in requests:
+            assert completions.create(**request) == reply
+        assert all(event["resumed"] is True for event in events)
+    assert [call.kwargs for call in send.call_args_list] == requests

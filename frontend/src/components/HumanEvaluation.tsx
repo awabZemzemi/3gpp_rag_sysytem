@@ -1,9 +1,35 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import type { ReactNode } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { evaluation, groups, percent, questions, scoreLabels, scoreTones } from '../data/evaluation'
 import type { ReviewQuestion } from '../data/evaluation'
+
+const RetrievedEvidence = lazy(async () => {
+  const { default: rows } = await import('../data/evaluationRetrieved.json')
+  return { default: ({ id }: { id: string }) => rows[id as keyof typeof rows].map(({ chunk_id, text }) =>
+    <details key={chunk_id}><summary><code>{chunk_id}</code></summary><pre className="passage-text">{text}</pre></details>,
+  ) }
+})
+
+const GenerationEvidence = lazy(async () => {
+  const { default: rows } = await import('../data/evaluationContext.json')
+  return { default: ({ id }: { id: string }) => rows[id as keyof typeof rows].map((source) =>
+    <details key={source.source_id}>
+      <summary>{source.source_id} · {source.specification_id} §{source.section_number} {source.section_title}</summary>
+      <p className="eval-muted"><code>{source.chunk_id}</code></p><pre className="passage-text">{source.text}</pre>
+    </details>,
+  ) }
+})
+
+function EvidenceDisclosure({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  return <details className="eval-evidence" onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary>{title}</summary>
+    {open && <Suspense fallback={<p className="eval-muted" role="status">Loading evidence…</p>}>{children}</Suspense>}
+  </details>
+}
 
 function ReviewText({ text }: { text: string }) {
   return <div className="markdown eval-review-text">
@@ -86,19 +112,12 @@ function QuestionReview({ question }: { question: ReviewQuestion }) {
       <details className="eval-evidence"><summary>Expected citation sections</summary>
         <ReviewText text={question.expected_citations} />
       </details>
-      {!!question.evidence.length && <details className="eval-evidence">
-        <summary>Retrieved evidence ({question.evidence.length})</summary>
-        {question.evidence.map(({ chunk_id, text }) => <details key={chunk_id}>
-          <summary><code>{chunk_id}</code></summary><pre className="passage-text">{text}</pre>
-        </details>)}
-      </details>}
-      {!!question.context.length && <details className="eval-evidence">
-        <summary>Evidence sent to the generator ({question.context.length})</summary>
-        {question.context.map((source) => <details key={source.source_id}>
-          <summary>{source.source_id} · {source.specification_id} §{source.section_number} {source.section_title}</summary>
-          <p className="eval-muted"><code>{source.chunk_id}</code></p><pre className="passage-text">{source.text}</pre>
-        </details>)}
-      </details>}
+      {question.retrieved_count > 0 && <EvidenceDisclosure title={`Retrieved evidence (${question.retrieved_count})`}>
+        <RetrievedEvidence id={question.id} />
+      </EvidenceDisclosure>}
+      {question.context_count > 0 && <EvidenceDisclosure title={`Evidence sent to the generator (${question.context_count})`}>
+        <GenerationEvidence id={question.id} />
+      </EvidenceDisclosure>}
     </div>}
   </details>
 }

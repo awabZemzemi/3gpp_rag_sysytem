@@ -120,7 +120,7 @@ def import_results(source, bundle_path, score_path, output):
     with TemporaryDirectory(prefix=".kaggle-rerank-", dir=output.parent) as directory:
         staging = Path(directory) / "checkpoint"
         staging.mkdir()
-        with (source / ".run.lock").open("rb") as lock:
+        with (source / ".run.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             copy2(source / "run.json", staging / "run.json")
             copytree(source / "raw", staging / "raw")

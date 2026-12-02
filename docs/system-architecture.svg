@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="636" viewBox="0 0 1120 636" role="img" aria-labelledby="title description">
+  <title id="title">5G Spec Assistant system architecture</title>
+  <desc id="description">Index build: 3GPP Release 18 documents are parsed, chunked, and embedded. Qdrant stores dense vectors and local chunks supply BM25. Question flow: the React frontend sends a question to FastAPI. The routing layer selects which specifications to search. The ranking layer retrieves and reranks passages. The backend uses Groq for automatic routing and answer drafting, validates citations, and returns the answer and its sources to the frontend.</desc>
+
+  <defs>
+    <linearGradient id="canvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#1b2520"/>
+      <stop offset="0.52" stop-color="#141a17"/>
+      <stop offset="1" stop-color="#111613"/>
+    </linearGradient>
+    <marker id="index-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 9 4.5 0 9Z" fill="#91dcb1"/>
+    </marker>
+    <marker id="query-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 9 4.5 0 9Z" fill="#b9c8df"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "DejaVu Sans", sans-serif; }
+      .project-title { fill: #f3f7f4; font-size: 43px; font-weight: 700; letter-spacing: -1.2px; }
+      .eyebrow { fill: #c3cec6; font-size: 14px; font-weight: 700; letter-spacing: 2.3px; }
+      .lane { font-size: 15px; font-weight: 700; letter-spacing: 1.55px; }
+      .node-title { fill: #f0f5f2; font-size: 25px; font-weight: 700; letter-spacing: -0.35px; }
+      .layer-title { fill: #f0f5f2; font-size: 17px; font-weight: 700; }
+      .layer-detail { fill: #becbc2; font-size: 14px; }
+      .react-title { font-size: 22px; }
+      .node-detail { fill: #becbc2; font-size: 16px; }
+      .edge-label { fill: #d0dbec; font-size: 14px; font-weight: 600; }
+      .index-node { fill: #203028; stroke: #3d5649; }
+      .query-node { fill: #222b28; stroke: #43524b; }
+      .edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .index-edge { stroke: #91dcb1; marker-end: url(#index-arrow); }
+      .query-edge { stroke: #b9c8df; marker-end: url(#query-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1120" height="636" rx="24" fill="url(#canvas)"/>
+  <rect x="0.5" y="0.5" width="1119" height="635" rx="23.5" fill="none" stroke="#34423a"/>
+
+  <text x="48" y="46" class="eyebrow">SYSTEM ARCHITECTURE</text>
+  <text x="46" y="95" class="project-title">5G Spec Assistant</text>
+  <path d="M48 117H1072" stroke="#34443a"/>
+
+  <g>
+    <circle cx="53" cy="150" r="4" fill="#91dcb1"/>
+    <text x="68" y="155" class="lane" fill="#a4e9bf">INDEX BUILD</text>
+
+    <rect x="48" y="174" width="240" height="113" rx="16" class="index-node"/>
+    <text x="69" y="211" class="node-title">3GPP specs</text>
+    <text x="69" y="238" class="node-detail">TS 23.501 · TS 24.501</text>
+    <text x="69" y="262" class="node-detail">Release 18 DOCX</text>
+
+    <rect x="417" y="174" width="258" height="113" rx="16" class="index-node"/>
+    <text x="439" y="211" class="node-title">Ingestion</text>
+    <text x="439" y="238" class="node-detail">Parse, chunk and embed</text>
+    <text x="439" y="262" class="node-detail">6,020 chunks · BGE-M3</text>
+
+    <rect x="812" y="174" width="260" height="113" rx="16" class="index-node"/>
+    <text x="834" y="211" class="node-title">Search data</text>
+    <text x="834" y="238" class="node-detail">Qdrant vectors</text>
+    <text x="834" y="262" class="node-detail">Local chunks for BM25</text>
+
+    <path d="M298 230H406" class="edge index-edge"/>
+    <path d="M685 230H801" class="edge index-edge"/>
+  </g>
+
+  <path d="M942 287V326Q942 340 928 340H560Q546 340 546 354V392" class="edge index-edge"/>
+  <text x="744" y="325" text-anchor="middle" class="edge-label" style="fill:#a4e9bf">Source passages</text>
+
+  <g>
+    <circle cx="53" cy="372" r="4" fill="#b9c8df"/>
+    <text x="68" y="377" class="lane" fill="#d0dbec">QUESTION FLOW</text>
+
+    <rect x="48" y="438" width="240" height="120" rx="16" class="query-node"/>
+    <text x="69" y="476" class="node-title react-title">React frontend</text>
+    <text x="69" y="505" class="node-detail">Question input</text>
+    <text x="69" y="529" class="node-detail">Source viewer</text>
+
+    <rect x="417" y="401" width="258" height="198" rx="16" fill="#25382e" stroke="#698c79"/>
+    <text x="439" y="433" class="node-title">FastAPI + RAG</text>
+
+    <rect x="437" y="447" width="218" height="49" rx="8" fill="#1c2c24" stroke="#4b6958"/>
+    <text x="448" y="468" class="layer-title">Routing layer</text>
+    <text x="448" y="486" class="layer-detail">Selects specifications</text>
+
+    <path d="M546 496V506" stroke="#91dcb1" stroke-width="1.5"/>
+    <path d="m543 503 3 3 3-3" fill="none" stroke="#91dcb1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="437" y="507" width="218" height="49" rx="8" fill="#1c2c24" stroke="#4b6958"/>
+    <text x="448" y="528" class="layer-title">Ranking layer</text>
+    <text x="448" y="546" class="layer-detail">Hybrid search + reranking</text>
+
+    <text x="439" y="582" class="node-detail">Citation validation</text>
+
+    <rect x="812" y="438" width="260" height="120" rx="16" class="query-node"/>
+    <text x="834" y="476" class="node-title">Groq</text>
+    <text x="834" y="505" class="node-detail">GPT-OSS 120B</text>
+    <text x="834" y="529" class="node-detail">Routing and answer drafts</text>
+
+    <text x="353" y="477" class="edge-label" text-anchor="middle">Question</text>
+    <path d="M298 487H406" class="edge query-edge"/>
+    <path d="M406 510H298" class="edge query-edge"/>
+    <text x="353" y="531" class="edge-label" text-anchor="middle">Cited answer</text>
+
+    <text x="744" y="477" class="edge-label" text-anchor="middle">Query + text</text>
+    <path d="M685 487H801" class="edge query-edge"/>
+    <path d="M801 510H685" class="edge query-edge"/>
+    <text x="744" y="531" class="edge-label" text-anchor="middle">Route / draft</text>
+  </g>
+</svg>

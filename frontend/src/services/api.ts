@@ -43,7 +43,7 @@ export function answerFailure(reason: string | null): string {
     case 'authentication_error': return 'Groq declined the backend credentials. Check the server configuration.'
     case 'model_unavailable': return 'The Groq model is temporarily unavailable.'
     case 'invalid_citations':
-    case 'uncited_answer': return 'The draft could not be verified against its citations. Try again.'
+    case 'uncited_answer': return 'A cited answer could not be verified from the retrieved passages.'
     default: return 'A grounded answer is temporarily unavailable. Try again.'
   }
 }

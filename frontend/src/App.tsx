@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Activity, Menu, MessageSquare, SlidersHorizontal } from 'lucide-react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Activity, ChartNoAxesColumnIncreasing, Menu, MessageSquare, SlidersHorizontal } from 'lucide-react'
 import { ChatInput } from './components/ChatInput'
 import { ChatWindow } from './components/ChatWindow'
 import { Dialog } from './components/Primitives'
@@ -10,6 +10,9 @@ import { answerFailure, ask, getHealth } from './services/api'
 import { loadWorkspace, saveWorkspace } from './storage'
 import { chatOptions, defaults, modeLabels, settingsError } from './types'
 import type { CitationPassage, HealthResponse, Turn } from './types'
+
+const EvaluationPage = lazy(() => import('./components/EvaluationPage'))
+const onEvaluationPage = () => window.location.hash === '#evaluation'
 
 function conversationTitle(question: string) {
   const text = question.replace(/\s+/g, ' ')
@@ -31,6 +34,7 @@ export default function App() {
   const [healthOpen, setHealthOpen] = useState(false)
   const [clearOpen, setClearOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [evaluationOpen, setEvaluationOpen] = useState(onEvaluationPage)
   const [pendingId, setPendingId] = useState<string | null>(null)
   const running = useRef(false)
   const [health, setHealth] = useState<HealthResponse | null>()
@@ -50,6 +54,12 @@ export default function App() {
   useEffect(() => { refreshHealth() }, [])
 
   useEffect(() => {
+    const syncPage = () => setEvaluationOpen(onEvaluationPage())
+    window.addEventListener('hashchange', syncPage)
+    return () => window.removeEventListener('hashchange', syncPage)
+  }, [])
+
+  useEffect(() => {
     if (!sidebarOpen) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSidebarOpen(false)
@@ -59,6 +69,8 @@ export default function App() {
   }, [sidebarOpen])
 
   function select(id: string | null) {
+    if (onEvaluationPage()) window.location.hash = ''
+    setEvaluationOpen(false)
     setWorkspace((state) => ({ ...state, activeId: id }))
     setSidebarOpen(false)
     setSource(null)
@@ -119,19 +131,25 @@ export default function App() {
 
   const status = healthLabel(health)
   return <div className="workspace">
-    <Sidebar conversations={workspace.conversations} activeId={active?.id ?? null} open={sidebarOpen} research={workspace.research}
+    <Sidebar conversations={workspace.conversations} activeId={!evaluationOpen ? active?.id ?? null : null}
+      evaluationOpen={evaluationOpen} open={sidebarOpen} research={workspace.research}
       onSelect={select} onDelete={remove} onNew={() => select(null)} onClear={() => setClearOpen(true)}
       onSettings={() => { setSidebarOpen(false); setSettingsOpen(true) }} onClose={() => setSidebarOpen(false)} />
     <main className="main-panel">
       <header className="topbar">
         <button className="icon-button mobile-only" type="button" aria-label="Open sidebar" aria-expanded={sidebarOpen}
           aria-controls="conversation-sidebar" onClick={() => setSidebarOpen(!sidebarOpen)}><Menu size={21} /></button>
-        <div className="topbar-title"><MessageSquare size={16} aria-hidden="true" /><span>{active?.title ?? 'New conversation'}</span></div>
-        <button type="button" className="health-status" onClick={() => { refreshHealth(); setHealthOpen(true) }}>
+        <div className="topbar-title">{evaluationOpen ? <ChartNoAxesColumnIncreasing size={16} aria-hidden="true" />
+          : <MessageSquare size={16} aria-hidden="true" />}
+          <span>{evaluationOpen ? 'Evaluation' : active?.title ?? 'New conversation'}</span></div>
+        {!evaluationOpen && <button type="button" className="health-status" onClick={() => { refreshHealth(); setHealthOpen(true) }}>
           <span className={status === 'Services ready' ? 'status-dot ready' : `status-dot ${health === undefined ? 'checking' : 'attention'}`} />
           <span>{status}</span>
-        </button>
+        </button>}
       </header>
+      {evaluationOpen ? <Suspense fallback={<p className="workspace-warning" role="status">Loading evaluation…</p>}>
+        <EvaluationPage />
+      </Suspense> : <>
       {workspace.research && <button type="button" className="research-summary" onClick={() => setSettingsOpen(true)}>
         <SlidersHorizontal size={15} /> <strong>Research Mode</strong>
         <span>{modeLabels[currentSettings.mode]} · {currentSettings.scope === 'automatic' ? 'Automatic routing'
@@ -142,6 +160,7 @@ export default function App() {
       <ChatWindow key={active?.id ?? 'empty'} turns={active?.turns ?? []} pendingId={pendingId}
         busy={!!pendingId || !!configError} onQuestion={send} onRetry={retry} onSource={setSource} />
       <ChatInput busy={!!pendingId} error={configError} onSend={send} />
+      </>}
     </main>
     {settingsOpen && <RetrievalSettings research={workspace.research} settings={workspace.settings}
       onToggle={(research) => setWorkspace((state) => ({ ...state, research }))}

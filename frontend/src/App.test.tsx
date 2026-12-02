@@ -203,4 +203,17 @@ describe('5G Spec Assistant', () => {
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('The backend is unreachable'))
     expect(screen.queryByText('private network detail')).not.toBeInTheDocument()
   })
+
+  it('retries a citation failure on the same turn and displays the verified citations', async () => {
+    post.mockResolvedValueOnce(json({ ...answer, fallback_used: true, fallback_reason: 'invalid_citations', citations: [] }))
+    const user = userEvent.setup()
+    render(<App />)
+    await submit(user, 'How does T3510 stop?')
+    expect(await screen.findByRole('alert')).toHaveTextContent('A cited answer could not be verified')
+    await user.click(screen.getByRole('button', { name: 'Retry question' }))
+    expect(await screen.findByRole('button', { name: 'View source S1, TS 24.501' })).toBeVisible()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(post.mock.calls[1][0]).toEqual(post.mock.calls[0][0])
+    expect(within(screen.getByLabelText('Messages')).getAllByText('How does T3510 stop?')).toHaveLength(1)
+  })
 })

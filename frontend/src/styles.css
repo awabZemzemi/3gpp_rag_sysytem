@@ -327,3 +327,11 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
+
+.evaluation-entry { margin-top: 7px; }
+.evaluation-entry[aria-current="page"] {
+  background: var(--accent-bg);
+  color: var(--accent);
+  box-shadow: inset 2px 0 #80c7a1;
+}
+.evaluation-entry[aria-current="page"] svg { color: inherit; }

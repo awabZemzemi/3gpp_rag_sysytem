@@ -193,12 +193,40 @@ def main():
         "--check", action="store_true", help="Verify the committed export is current."
     )
     args = parser.parse_args()
-    data = json.dumps(build(), ensure_ascii=False, separators=(",", ":")) + "\n"
-    if args.check:
-        require(DESTINATION.read_text() == data, "Dashboard export is stale. Regenerate it.")
-    else:
-        DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-        DESTINATION.write_text(data, encoding="utf-8")
+    data = build()
+    retrieved, context = {}, {}
+    for question in data["questions"]:
+        identifier = question["id"]
+        retrieved[identifier] = question.pop("evidence")
+        context[identifier] = question.pop("context")
+        question["retrieved_count"] = len(retrieved[identifier])
+        question["context_count"] = len(context[identifier])
+    movements = {}
+    for mode in MODES:
+        cases = data["retrieval"]["reranking"][mode].pop("questions")
+        movements[mode] = {
+            identifier: [
+                {
+                    key: value
+                    for key, value in row.items()
+                    if key not in ("section_grade", "movement")
+                }
+                for row in case["movements"]
+            ]
+            for identifier, case in cases.items()
+        }
+    for path, value in (
+        (DESTINATION, data),
+        (DESTINATION.with_name("evaluationRetrieved.json"), retrieved),
+        (DESTINATION.with_name("evaluationContext.json"), context),
+        (DESTINATION.with_name("evaluationMovements.json"), movements),
+    ):
+        contents = json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
+        if args.check:
+            require(path.read_text() == contents, f"Dashboard export is stale: {path.name}.")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding="utf-8")
 
 
 if __name__ == "__main__":

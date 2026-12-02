@@ -35,6 +35,15 @@ clause's responsibilities and an extract explicitly adds to earlier functionalit
 from the evidence, describe the available responsibilities as partial. Put only the supported part
 with its citations in answer, or use an empty answer if there are no supported facts."""
 
+CITATION_REPAIR = """
+
+The first draft failed citation checks. Answer afresh from the supplied passages.
+Use one short statement or bullet per supported point. End each statement or bullet with the
+exact source identifier in its own pair of brackets. Copy identifiers from source_id. For multiple
+sources, write a separate citation for each source. Omit unsupported points and unused citations.
+If only part of the question is answerable, return the cited part and mark insufficient_evidence.
+If none of it is answerable, return an empty answer with insufficient_evidence set to true."""
+
 
 @dataclass(frozen=True)
 class GenerationConfig:
@@ -78,7 +87,7 @@ class AnswerResult(BaseModel):
     fallback_reason: GroqFailure | Rejection | None = None
     context_tokens: int
     context_sources: int
-    generation_api_requests: Literal[0, 1]
+    generation_api_requests: Literal[0, 1, 2]
 
 
 def _resolve(
@@ -119,7 +128,7 @@ def generate_answer(
         )
 
     def fallback(
-        reason: GroqFailure | Rejection, insufficient: bool = False, requests: Literal[0, 1] = 1
+        reason: GroqFailure | Rejection, insufficient: bool = False, requests: int = 1
     ) -> AnswerResult:
         return AnswerResult(
             answer=INSUFFICIENT if insufficient else UNAVAILABLE,
@@ -135,38 +144,50 @@ def generate_answer(
         return fallback(blocked_reason, requests=0)
 
     client = get_groq_client()
-    try:
-        response = client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": context.payload},
-            ],
-            response_format={"type": "json_object"},
-            temperature=0,
-            reasoning_effort="low",
-            include_reasoning=False,
-            max_completion_tokens=max_generation_tokens,
-        )
-    except APIError as exc:
-        return fallback(failure_reason(exc))
 
-    content = response.choices[0].message.content if response.choices else None
-    if not content:
-        return fallback("invalid_response")
-    try:
-        draft = Draft.model_validate_json(content)
-    except ValidationError:
-        return fallback("invalid_response")
+    def request_draft(prompt: str) -> Draft | GroqFailure | Rejection:
+        try:
+            response = client.chat.completions.create(
+                model=GROQ_MODEL,
+                messages=[
+                    {"role": "system", "content": prompt},
+                    {"role": "user", "content": context.payload},
+                ],
+                response_format={"type": "json_object"},
+                temperature=0,
+                reasoning_effort="low",
+                include_reasoning=False,
+                max_completion_tokens=max_generation_tokens,
+            )
+        except APIError as exc:
+            return failure_reason(exc)
+        content = response.choices[0].message.content if response.choices else None
+        try:
+            return Draft.model_validate_json(content or "")
+        except ValidationError:
+            return "invalid_response"
 
-    if is_french(draft.answer):
-        return fallback("invalid_response", draft.insufficient_evidence)
+    def validate(draft: Draft) -> tuple[list[SourceReference], Rejection | None]:
+        if is_french(draft.answer):
+            return [], "invalid_response"
+        if not draft.answer and draft.insufficient_evidence:
+            return [], None
+        return _resolve(draft.answer, context)
 
-    citations = []
-    if draft.answer or not draft.insufficient_evidence:
-        citations, rejection = _resolve(draft.answer, context)
-        if rejection:
-            return fallback(rejection, draft.insufficient_evidence)
+    requests = 1
+    draft = request_draft(SYSTEM_PROMPT)
+    if isinstance(draft, str):
+        return fallback(draft)
+    citations, rejection = validate(draft)
+    if rejection in {"invalid_citations", "uncited_answer"}:
+        requests = 2
+        repaired = request_draft(SYSTEM_PROMPT + CITATION_REPAIR)
+        if isinstance(repaired, str):
+            return fallback(repaired, draft.insufficient_evidence, requests)
+        draft = repaired
+        citations, rejection = validate(draft)
+    if rejection:
+        return fallback(rejection, draft.insufficient_evidence, requests)
     parts = [draft.answer] if draft.answer else []
     if draft.insufficient_evidence:
         parts.append(PARTIAL_EVIDENCE if draft.answer else INSUFFICIENT)
@@ -174,6 +195,6 @@ def generate_answer(
         answer="\n\n".join(parts),
         citations=citations,
         insufficient_evidence=draft.insufficient_evidence,
-        generation_api_requests=1,
+        generation_api_requests=requests,
         **metrics,
     )
